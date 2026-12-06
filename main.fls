@@ -1,0 +1,776 @@
+PWD C:\Users\Luis Maia\Documents\TCC2\REPOSITORIO
+INPUT C:\Users\Luis Maia\AppData\Local\MiKTeX\miktex\data\le\pdftex\pdflatex.fmt
+INPUT main.tex
+OUTPUT main.log
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\abntex2\abntex2.cls
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\abntex2\abntex2.cls
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\base\ifthen.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\base\ifthen.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\memoir\memoir.cls
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\memoir\memoir.cls
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\xpatch\xpatch.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\xpatch\xpatch.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\l3kernel\expl3.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\l3kernel\expl3.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\l3backend\l3backend-pdftex.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\l3backend\l3backend-pdftex.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\l3packages\xparse\xparse.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\l3packages\xparse\xparse.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\etoolbox\etoolbox.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\etoolbox\etoolbox.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\iftex\iftex.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\iftex\iftex.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\base\fleqn.clo
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\base\fleqn.clo
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\base\fleqn.clo
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\memoir\mem12.clo
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\memoir\mem12.clo
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\memoir\mem12.clo
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmr12.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tools\array.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tools\array.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tools\dcolumn.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tools\dcolumn.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tools\delarray.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tools\delarray.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tools\tabularx.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tools\tabularx.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\booktabs\booktabs.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\booktabs\booktabs.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\hyperref\nameref.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\hyperref\nameref.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\refcount\refcount.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\refcount\refcount.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\ltxcmds\ltxcmds.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\ltxcmds\ltxcmds.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\infwarerr\infwarerr.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\infwarerr\infwarerr.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\gettitlestring\gettitlestring.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\gettitlestring\gettitlestring.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\kvoptions\kvoptions.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\kvoptions\kvoptions.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics\keyval.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics\keyval.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\kvsetkeys\kvsetkeys.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\kvsetkeys\kvsetkeys.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tools\verbatim.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tools\verbatim.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\base\shortvrb.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\base\shortvrb.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmr10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\textcase\textcase.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\textcase\textcase.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\hyperref\hyperref.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\hyperref\hyperref.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\kvdefinekeys\kvdefinekeys.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\kvdefinekeys\kvdefinekeys.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\pdfescape\pdfescape.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\pdfescape\pdfescape.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\pdftexcmds\pdftexcmds.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\pdftexcmds\pdftexcmds.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\hycolor\hycolor.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\hycolor\hycolor.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\stringenc\stringenc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\stringenc\stringenc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\hyperref\pd1enc.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\hyperref\pd1enc.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\hyperref\pd1enc.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\intcalc\intcalc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\intcalc\intcalc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\hyperref\puenc.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\hyperref\puenc.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\hyperref\puenc.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\url\url.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\url\url.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\bitset\bitset.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\bitset\bitset.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\bigintcalc\bigintcalc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\bigintcalc\bigintcalc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\hyperref\hpdftex.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\hyperref\hpdftex.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\hyperref\hpdftex.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\rerunfilecheck\rerunfilecheck.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\rerunfilecheck\rerunfilecheck.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\uniquecounter\uniquecounter.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\uniquecounter\uniquecounter.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\memoir\memhfixc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\memoir\memhfixc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\bookmark\bookmark.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\bookmark\bookmark.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\bookmark\bkm-pdftex.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\bookmark\bkm-pdftex.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\bookmark\bkm-pdftex.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\babel\babel.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\babel\babel.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\babel\txtbabel.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\arabi\bblopts.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\arabi\bblopts.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\arabi\bblopts.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\en\babel-english.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\en\babel-english.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\en\babel-english.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\es\babel-spanish.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\es\babel-spanish.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\es\babel-spanish.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\invalid\babel-brazil.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\invalid\babel-brazil.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\invalid\babel-brazil.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\en\babel-en.ini
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\babel-english\english.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\babel-english\english.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\babel-english\english.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\es\babel-es.ini
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\babel-spanish\spanish.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\babel-spanish\spanish.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\babel-spanish\spanish.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\pt\babel-pt-BR.ini
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\babel-portuges\brazilian.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\babel-portuges\brazilian.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\babel-portuges\brazilian.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\enumitem\enumitem.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\enumitem\enumitem.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tools\calc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tools\calc.sty
+INPUT .\lib\preambulo.tex
+INPUT .\lib\preambulo.tex
+INPUT .\lib\preambulo.tex
+INPUT .\lib\preambulo.tex
+INPUT lib\preambulo.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\base\inputenc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\base\inputenc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\base\fontenc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\base\fontenc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ecrm1200.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics\graphicx.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics\graphicx.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics\graphics.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics\graphics.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics\trig.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics\trig.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics-cfg\graphics.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics-cfg\graphics.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics-cfg\graphics.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics-def\pdftex.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics-def\pdftex.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics-def\pdftex.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\amsfonts\amsfonts.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\amsfonts\amsfonts.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\amsfonts\amssymb.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\amsfonts\amssymb.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\amsmath\amsmath.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\amsmath\amsmath.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\amsmath\amsopn.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\amsmath\amstext.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\amsmath\amstext.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\amsmath\amsgen.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\amsmath\amsgen.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\amsmath\amsbsy.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\amsmath\amsbsy.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\amsmath\amsopn.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\multirow\multirow.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\multirow\multirow.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tools\indentfirst.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tools\indentfirst.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\listings\listings.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\listings\listings.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\listings\lstpatch.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\listings\lstpatch.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\listings\lstpatch.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\listings\lstmisc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\listings\lstmisc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\listings\lstmisc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\listings\listings.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\listings\listings.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\listings\listings.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\xcolor\xcolor.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\xcolor\xcolor.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics-cfg\color.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics-cfg\color.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics-cfg\color.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics\mathcolor.ltx
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics\mathcolor.ltx
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics\mathcolor.ltx
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\microtype\microtype.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\microtype\microtype.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\microtype\microtype-pdftex.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\microtype\microtype-pdftex.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\microtype\microtype-pdftex.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\microtype\microtype.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\microtype\microtype.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\microtype\microtype.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\algorithm2e\algorithm2e.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\algorithm2e\algorithm2e.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\ifoddpage\ifoddpage.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\ifoddpage\ifoddpage.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tools\xspace.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tools\xspace.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\relsize\relsize.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\relsize\relsize.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\algorithms\algorithmic.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\algorithms\algorithmic.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\lipsum\lipsum.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\lipsum\lipsum.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\l3packages\l3keys2e\l3keys2e.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\l3packages\l3keys2e\l3keys2e.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\lipsum\lipsum.ltd.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\lipsum\lipsum.ltd.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tocloft\tocloft.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries\base\glossaries.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries\base\glossaries.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\xkeyval\xkeyval.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\xkeyval\xkeyval.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\xkeyval\xkeyval.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\xkeyval\xkvutils.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\mfirstuc\mfirstuc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\mfirstuc\mfirstuc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\xfor\xfor.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\xfor\xfor.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\supertabular\supertabular.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\supertabular\supertabular.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tracklang\tracklang.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tracklang\tracklang.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\tracklang\tracklang.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\tracklang\tracklang.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\tracklang\tracklang.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\tracklang\tracklang.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\tracklang\tracklang.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\translator\translator.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\translator\translator.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\translator\translator.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-english\glossaries-english.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-english\glossaries-english.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-english\glossaries-english.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-spanish\glossaries-spanish.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-spanish\glossaries-spanish.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-spanish\glossaries-spanish.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-spanish\glossaries-spanish-utf8.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-spanish\glossaries-spanish-utf8.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-spanish\glossaries-spanish-utf8.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-portuges\glossaries-pt-BR.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-portuges\glossaries-pt-BR.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-portuges\glossaries-pt-BR.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-portuges\glossaries-portuges-utf8.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-portuges\glossaries-portuges-utf8.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-portuges\glossaries-portuges-utf8.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\datatool\datatool-base.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\datatool\datatool-base.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\datatool\datatool-l3fp.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\datatool\datatool-l3fp.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\datatool\datatool-l3fp.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\datatool\datatool-utf8.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\datatool\datatool-utf8.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\datatool\datatool-utf8.ldf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries\styles\glossary-hypernav.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries\styles\glossary-hypernav.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries\styles\glossary-list.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries\styles\glossary-list.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries\styles\glossary-long.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries\styles\glossary-long.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tools\longtable.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\tools\longtable.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries\styles\glossary-super.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries\styles\glossary-super.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\supertabular\supertabular.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries\styles\glossary-tree.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries\styles\glossary-tree.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\caption\caption.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\caption\caption.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\caption\caption3.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\caption\caption3.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\caption\caption-memoir.sto
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\caption\caption-memoir.sto
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\caption\caption-memoir.sto
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\caption\ltcaption.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\caption\ltcaption.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\abntex2\abntex2cite.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\abntex2\abntex2cite.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\abntex2\abntex2abrev.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\abntex2\abntex2abrev.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\setspace\setspace.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\iftex\ifpdf.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\iftex\ifpdf.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\iftex\ifxetex.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\iftex\ifxetex.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\mathptmx.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\mathptmx.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\appendix\appendix.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\paracol\paracol.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\paracol\paracol.sty
+INPUT .\lib\ufctex.sty
+INPUT lib\ufctex.sty
+INPUT .\pre_textuais\lista-de-abreviaturas-e-siglas.tex
+INPUT .\pre_textuais\lista-de-abreviaturas-e-siglas.tex
+INPUT .\pre_textuais\lista-de-abreviaturas-e-siglas.tex
+INPUT .\pre_textuais\lista-de-abreviaturas-e-siglas.tex
+INPUT pre_textuais\lista-de-abreviaturas-e-siglas.tex
+INPUT .\pos_textuais\glossario.tex
+INPUT .\pos_textuais\glossario.tex
+INPUT .\pos_textuais\glossario.tex
+INPUT .\pos_textuais\glossario.tex
+INPUT pos_textuais\glossario.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\pdfpages\pdfpages.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\pdfpages\pdfpages.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\eso-pic\eso-pic.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\eso-pic\eso-pic.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\pdfpages\pppdftex.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\pdfpages\pppdftex.def
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\pdfpages\pppdftex.def
+OUTPUT main.glo
+OUTPUT main.idx
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\float\float.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\float\float.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\placeins\placeins.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\placeins\placeins.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\siunitx\siunitx.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\siunitx\siunitx.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\translations\translations.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\translations\translations.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\framed\framed.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\framed\framed.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics\color.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\t1ptm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\t1ptm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\t1ptm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmr8t.tfm
+INPUT .\main.aux
+INPUT .\main.aux
+INPUT main.aux
+OUTPUT main.aux
+OUTPUT main.pdf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\context\base\mkii\supp-pdf.mkii
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\context\base\mkii\supp-pdf.mkii
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\context\base\mkii\supp-pdf.mkii
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\epstopdf-pkg\epstopdf-base.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\epstopdf-pkg\epstopdf-base.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\00miktex\epstopdf-sys.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\00miktex\epstopdf-sys.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\00miktex\epstopdf-sys.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\microtype\mt-ptm.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\microtype\mt-ptm.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\microtype\mt-ptm.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-english\glossaries-dictionary-English.dict
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-english\glossaries-dictionary-English.dict
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-english\glossaries-dictionary-English.dict
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-spanish\glossaries-dictionary-Spanish.dict
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-spanish\glossaries-dictionary-Spanish.dict
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-spanish\glossaries-dictionary-Spanish.dict
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-portuges\glossaries-dictionary-Brazilian.dict
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-portuges\glossaries-dictionary-Brazilian.dict
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\glossaries-portuges\glossaries-dictionary-Brazilian.dict
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\pdflscape\pdflscape.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\pdflscape\pdflscape.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\pdflscape\pdflscape-nometadata.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\pdflscape\pdflscape-nometadata.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics\lscape.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\graphics\lscape.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\pt\babel-pt-BR.ini
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\pt\babel-pt-BR.ini
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\translations\dicts\translations-basic-dictionary-brazil.trsl
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\translations\dicts\translations-basic-dictionary-brazil.trsl
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\translations\dicts\translations-basic-dictionary-brazil.trsl
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\translations\dicts\translations-basic-dictionary-spanish.trsl
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\translations\dicts\translations-basic-dictionary-spanish.trsl
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\translations\dicts\translations-basic-dictionary-spanish.trsl
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\translations\dicts\translations-basic-dictionary-english.trsl
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\translations\dicts\translations-basic-dictionary-english.trsl
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\translations\dicts\translations-basic-dictionary-english.trsl
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmb8t.tfm
+INPUT .\lib\logo-ufc.png
+INPUT .\lib\logo-ufc.png
+INPUT .\lib\logo-ufc.png
+INPUT .\lib\logo-ufc.png
+INPUT .\lib\logo-ufc.png
+INPUT .\lib\logo-ufc.png
+OUTPUT main.ist
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\ptmb8t.vf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmb8r.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\MiKTeX\fonts\map\pdftex\pdftex.map
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\base\8r.enc
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\ot1ztmcm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\ot1ztmcm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\ot1ztmcm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\omlztmcm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\omlztmcm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\omlztmcm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7m.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7m.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7m.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\omsztmcm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\omsztmcm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\omsztmcm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7y.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7y.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7y.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\omxztmcm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\omxztmcm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\omxztmcm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7v.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7v.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7v.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\microtype\mt-msa.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\microtype\mt-msa.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\microtype\mt-msa.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\microtype\mt-msb.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\microtype\mt-msb.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\microtype\mt-msb.cfg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\ot1ptm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\ot1ptm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\ot1ptm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmb7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmb7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmb7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmri7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmri7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmri7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\ptmr8t.vf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmr8r.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\ts1ptm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\ts1ptm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\psnfss\ts1ptm.fd
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmr8c.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\ptmr8c.vf
+INPUT .\pre_textuais\dedicatoria.tex
+INPUT .\pre_textuais\dedicatoria.tex
+INPUT .\pre_textuais\dedicatoria.tex
+INPUT .\pre_textuais\dedicatoria.tex
+INPUT pre_textuais\dedicatoria.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmri8t.tfm
+INPUT .\pre_textuais\agradecimentos.tex
+INPUT .\pre_textuais\agradecimentos.tex
+INPUT .\pre_textuais\agradecimentos.tex
+INPUT .\pre_textuais\agradecimentos.tex
+INPUT pre_textuais\agradecimentos.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\ptmri8t.vf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmri8r.tfm
+INPUT .\pre_textuais\epigrafe.tex
+INPUT .\pre_textuais\epigrafe.tex
+INPUT .\pre_textuais\epigrafe.tex
+INPUT .\pre_textuais\epigrafe.tex
+INPUT pre_textuais\epigrafe.tex
+INPUT .\pre_textuais\resumo.tex
+INPUT .\pre_textuais\resumo.tex
+INPUT .\pre_textuais\resumo.tex
+INPUT .\pre_textuais\resumo.tex
+INPUT pre_textuais\resumo.tex
+INPUT .\pre_textuais\abstract.tex
+INPUT .\pre_textuais\abstract.tex
+INPUT .\pre_textuais\abstract.tex
+INPUT .\pre_textuais\abstract.tex
+INPUT pre_textuais\abstract.tex
+INPUT .\main.lof
+INPUT .\main.lof
+INPUT main.lof
+INPUT .\main.lot
+INPUT .\main.lot
+INPUT main.lot
+INPUT .\main.toc
+INPUT .\main.toc
+INPUT main.toc
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmbi8t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\ptmbi8t.vf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmbi8r.tfm
+INPUT .\capitulos\01_introducao.tex
+INPUT .\capitulos\01_introducao.tex
+INPUT .\capitulos\01_introducao.tex
+INPUT .\capitulos\01_introducao.tex
+INPUT capitulos\01_introducao.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmr8t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\ptmr8t.vf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmr8r.tfm
+INPUT .\assets\figura_1_bancos_independentes.png
+INPUT .\assets\figura_1_bancos_independentes.png
+INPUT .\assets\figura_1_bancos_independentes.png
+INPUT .\assets\figura_1_bancos_independentes.png
+INPUT .\assets\figura_1_bancos_independentes.png
+INPUT .\assets\figura_1_bancos_independentes.png
+INPUT .\assets\figura_1_bancos_independentes.png
+INPUT .\assets\figura_2_visao_arquitetura.png
+INPUT .\assets\figura_2_visao_arquitetura.png
+INPUT .\assets\figura_2_visao_arquitetura.png
+INPUT .\assets\figura_2_visao_arquitetura.png
+INPUT .\assets\figura_2_visao_arquitetura.png
+INPUT .\assets\figura_2_visao_arquitetura.png
+INPUT .\assets\figura_2_visao_arquitetura.png
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ectt1200.tfm
+INPUT .\assets\figura_3_autonomia_pesquisadores.png
+INPUT .\assets\figura_3_autonomia_pesquisadores.png
+INPUT .\assets\figura_3_autonomia_pesquisadores.png
+INPUT .\assets\figura_3_autonomia_pesquisadores.png
+INPUT .\assets\figura_3_autonomia_pesquisadores.png
+INPUT .\assets\figura_3_autonomia_pesquisadores.png
+INPUT .\assets\figura_3_autonomia_pesquisadores.png
+INPUT .\assets\figura_6_banco_usuarios_sb.png
+INPUT .\assets\figura_6_banco_usuarios_sb.png
+INPUT .\assets\figura_6_banco_usuarios_sb.png
+INPUT .\assets\figura_6_banco_usuarios_sb.png
+INPUT .\assets\figura_6_banco_usuarios_sb.png
+INPUT .\assets\figura_6_banco_usuarios_sb.png
+INPUT .\assets\figura_6_banco_usuarios_sb.png
+INPUT .\assets\figura_4_demandas_nucleo.png
+INPUT .\assets\figura_4_demandas_nucleo.png
+INPUT .\assets\figura_4_demandas_nucleo.png
+INPUT .\assets\figura_4_demandas_nucleo.png
+INPUT .\assets\figura_4_demandas_nucleo.png
+INPUT .\assets\figura_4_demandas_nucleo.png
+INPUT .\assets\figura_4_demandas_nucleo.png
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmr8t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7m.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7m.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7m.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7y.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7y.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7y.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7v.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7v.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7v.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmb7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmb7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmb7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmri7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmri7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmri7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmb8t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmri8t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\ptmb8t.vf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmb8r.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\ptmr8t.vf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmr8r.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\ptmri8t.vf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmri8r.tfm
+INPUT .\capitulos\02_fundamentacao.tex
+INPUT .\capitulos\02_fundamentacao.tex
+INPUT .\capitulos\02_fundamentacao.tex
+INPUT .\capitulos\02_fundamentacao.tex
+INPUT capitulos\02_fundamentacao.tex
+INPUT .\assets\figura_5_ecossistema_finhub.png
+INPUT .\assets\figura_5_ecossistema_finhub.png
+INPUT .\assets\figura_5_ecossistema_finhub.png
+INPUT .\assets\figura_5_ecossistema_finhub.png
+INPUT .\assets\figura_5_ecossistema_finhub.png
+INPUT .\assets\figura_5_ecossistema_finhub.png
+INPUT .\assets\figura_5_ecossistema_finhub.png
+INPUT .\assets\uptoken_network_topologia_docker.png
+INPUT .\assets\uptoken_network_topologia_docker.png
+INPUT .\assets\uptoken_network_topologia_docker.png
+INPUT .\assets\uptoken_network_topologia_docker.png
+INPUT .\assets\uptoken_network_topologia_docker.png
+INPUT .\assets\uptoken_network_topologia_docker.png
+INPUT .\assets\uptoken_network_topologia_docker.png
+INPUT .\assets\IMG-07.jpg
+INPUT .\assets\IMG-07.jpg
+INPUT .\assets\IMG-07.jpg
+INPUT .\assets\IMG-07.jpg
+INPUT .\assets\IMG-07.jpg
+INPUT .\assets\IMG-07.jpg
+INPUT .\assets\IMG-07.jpg
+INPUT .\assets\IMG-05.jpg
+INPUT .\assets\IMG-05.jpg
+INPUT .\assets\IMG-05.jpg
+INPUT .\assets\IMG-05.jpg
+INPUT .\assets\IMG-05.jpg
+INPUT .\assets\IMG-05.jpg
+INPUT .\assets\IMG-05.jpg
+INPUT .\assets\IMG-06.jpg
+INPUT .\assets\IMG-06.jpg
+INPUT .\assets\IMG-06.jpg
+INPUT .\assets\IMG-06.jpg
+INPUT .\assets\IMG-06.jpg
+INPUT .\assets\IMG-06.jpg
+INPUT .\assets\IMG-06.jpg
+INPUT .\assets\IMG-08.jpg
+INPUT .\assets\IMG-08.jpg
+INPUT .\assets\IMG-08.jpg
+INPUT .\assets\IMG-08.jpg
+INPUT .\assets\IMG-08.jpg
+INPUT .\assets\IMG-08.jpg
+INPUT .\assets\IMG-08.jpg
+INPUT .\assets\IMG-09.jpg
+INPUT .\assets\IMG-09.jpg
+INPUT .\assets\IMG-09.jpg
+INPUT .\assets\IMG-09.jpg
+INPUT .\assets\IMG-09.jpg
+INPUT .\assets\IMG-09.jpg
+INPUT .\assets\IMG-09.jpg
+INPUT .\assets\IMG-10.jpg
+INPUT .\assets\IMG-10.jpg
+INPUT .\assets\IMG-10.jpg
+INPUT .\assets\IMG-10.jpg
+INPUT .\assets\IMG-10.jpg
+INPUT .\assets\IMG-10.jpg
+INPUT .\assets\IMG-10.jpg
+INPUT .\capitulos\03_metodologia.tex
+INPUT .\capitulos\03_metodologia.tex
+INPUT .\capitulos\03_metodologia.tex
+INPUT .\capitulos\03_metodologia.tex
+INPUT capitulos\03_metodologia.tex
+INPUT .\assets\IMG-03.jpg
+INPUT .\assets\IMG-03.jpg
+INPUT .\assets\IMG-03.jpg
+INPUT .\assets\IMG-03.jpg
+INPUT .\assets\IMG-03.jpg
+INPUT .\assets\IMG-03.jpg
+INPUT .\assets\IMG-03.jpg
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\listings\lstlang1.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\listings\lstlang1.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\listings\lstlang1.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\listings\lstmisc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\listings\lstmisc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\tex\latex\listings\lstmisc.sty
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmr8t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\ptmr8t.vf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmr8r.tfm
+INPUT .\assets\IMG-04.jpg
+INPUT .\assets\IMG-04.jpg
+INPUT .\assets\IMG-04.jpg
+INPUT .\assets\IMG-04.jpg
+INPUT .\assets\IMG-04.jpg
+INPUT .\assets\IMG-04.jpg
+INPUT .\assets\IMG-04.jpg
+INPUT .\assets\IMG-11.jpg
+INPUT .\assets\IMG-11.jpg
+INPUT .\assets\IMG-11.jpg
+INPUT .\assets\IMG-11.jpg
+INPUT .\assets\IMG-11.jpg
+INPUT .\assets\IMG-11.jpg
+INPUT .\assets\IMG-11.jpg
+INPUT .\capitulos\05_resultados.tex
+INPUT .\capitulos\05_resultados.tex
+INPUT .\capitulos\05_resultados.tex
+INPUT .\capitulos\05_resultados.tex
+INPUT capitulos\05_resultados.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7m.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7m.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7y.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7y.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7v.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\zptmcm7v.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmb7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmb7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmri7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmri7t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\zptmcm7m.vf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\psyro.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmmi10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\zptmcm7y.vf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmsy10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\symbol\psyr.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\MiKTeX\fonts\tfm\public\rsfs\rsfs10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\zptmcm7t.vf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmr10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\zptmcm7y.vf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmsy10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\symbol\psyr.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmr8r.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\MiKTeX\fonts\tfm\public\rsfs\rsfs10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\zptmcm7y.vf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmsy10.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\symbol\psyr.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmr8r.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\MiKTeX\fonts\tfm\public\rsfs\rsfs10.tfm
+INPUT .\assets\fig_latencia_media.png
+INPUT .\assets\fig_latencia_media.png
+INPUT .\assets\fig_latencia_media.png
+INPUT .\assets\fig_latencia_media.png
+INPUT .\assets\fig_latencia_media.png
+INPUT .\assets\fig_latencia_media.png
+INPUT .\assets\fig_latencia_media.png
+INPUT .\assets\fig_vazao_media.png
+INPUT .\assets\fig_vazao_media.png
+INPUT .\assets\fig_vazao_media.png
+INPUT .\assets\fig_vazao_media.png
+INPUT .\assets\fig_vazao_media.png
+INPUT .\assets\fig_vazao_media.png
+INPUT .\assets\fig_vazao_media.png
+INPUT .\assets\IMG-13.jpg
+INPUT .\assets\IMG-13.jpg
+INPUT .\assets\IMG-13.jpg
+INPUT .\assets\IMG-13.jpg
+INPUT .\assets\IMG-13.jpg
+INPUT .\assets\IMG-13.jpg
+INPUT .\assets\IMG-13.jpg
+INPUT .\capitulos\06_conclusao.tex
+INPUT .\capitulos\06_conclusao.tex
+INPUT .\capitulos\06_conclusao.tex
+INPUT .\capitulos\06_conclusao.tex
+INPUT capitulos\06_conclusao.tex
+INPUT .\assets\IMG-14.jpg
+INPUT .\assets\IMG-14.jpg
+INPUT .\assets\IMG-14.jpg
+INPUT .\assets\IMG-14.jpg
+INPUT .\assets\IMG-14.jpg
+INPUT .\assets\IMG-14.jpg
+INPUT .\assets\IMG-14.jpg
+INPUT .\main.bbl
+INPUT .\main.bbl
+INPUT main.bbl
+INPUT .\capitulos\apendice_a.tex
+INPUT .\capitulos\apendice_a.tex
+INPUT .\capitulos\apendice_a.tex
+INPUT .\capitulos\apendice_a.tex
+INPUT capitulos\apendice_a.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmb8t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmri8t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ectt1000.tfm
+INPUT .\assets\IMG-12.jpg
+INPUT .\assets\IMG-12.jpg
+INPUT .\assets\IMG-12.jpg
+INPUT .\assets\IMG-12.jpg
+INPUT .\assets\IMG-12.jpg
+INPUT .\assets\IMG-12.jpg
+INPUT .\assets\IMG-12.jpg
+INPUT .\capitulos\anexo_i.tex
+INPUT .\capitulos\anexo_i.tex
+INPUT .\capitulos\anexo_i.tex
+INPUT .\capitulos\anexo_i.tex
+INPUT capitulos\anexo_i.tex
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\ptmb8t.vf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmb8r.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\ptmri8t.vf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmri8r.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmbc8t.tfm
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\ptmbc8t.vf
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmb8r.tfm
+OUTPUT main.lof
+OUTPUT main.lot
+OUTPUT main.toc
+INPUT main.aux
+INPUT C:\Users\Luis Maia\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1000.pk
+INPUT C:\Users\Luis Maia\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1000.pk
+INPUT C:\Users\Luis Maia\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1200.pk
+INPUT C:\Users\Luis Maia\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1200.pk
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmr10.pfb
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmr10.pfb
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmsy10.pfb
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\type1\public\amsfonts\cm\cmsy10.pfb
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\type1\urw\times\utmb8a.pfb
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\type1\urw\times\utmb8a.pfb
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\type1\urw\times\utmbi8a.pfb
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\type1\urw\times\utmbi8a.pfb
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\type1\urw\times\utmr8a.pfb
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\type1\urw\times\utmr8a.pfb
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\type1\urw\times\utmri8a.pfb
+INPUT C:\Users\Luis Maia\AppData\Local\Programs\MiKTeX\fonts\type1\urw\times\utmri8a.pfb

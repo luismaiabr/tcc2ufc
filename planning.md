@@ -1,0 +1,1 @@
+Ao final do projeto, apenas quando eu ordenar expressamente, iremos ajustar os elementos de ligação (Desta forma, sendo assim, A esse respeito, Quanto a isto, etc)

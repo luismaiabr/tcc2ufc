@@ -1,6 +1,7 @@
-\chapter{CRONOGRAMA}
+\begin{apendicesenv}
+\chapter{Cronograma de execução do trabalho}
+\label{apendice:cronograma}
 
-% #REVISÃO NECESSÁRIA: Ajuste do período do cronograma para 02/02/2026 a 11/12/2026 com base no escopo e versão atual do documento.
 O desenvolvimento deste Trabalho de Conclusão de Curso foi estruturado e executado ao longo do ano letivo de 2026, compreendendo os semestres 2026.1 e 2026.2. As atividades iniciaram-se em 02 de fevereiro de 2026, com o alinhamento de escopo e demandas analíticas do Laboratório de Tecnologias Inovadoras (LTI), estendendo-se até 11 de dezembro de 2026, com a consolidação dos resultados, adequação regulatória e entrega formal da monografia. A Tabela~\ref{tab:cronograma} consolida os principais marcos temporais e as fases de evolução do projeto arquitetural do qData.
 
 \begin{table}[htb]
@@ -17,15 +18,15 @@ O desenvolvimento deste Trabalho de Conclusão de Curso foi estruturado e execut
 \hline
 Fevereiro & Revisão bibliográfica sistemática sobre microsserviços, TimescaleDB, protocolos de comunicação (REST, gRPC, gRPC-Web), autenticação segura e maturidade MPS.Br. \\
 \hline
-Março & Concepção da arquitetura em contêineres Docker, ambientação Linux/Wine e integração inicial com o pipeline de aquisição do MetaTrader 5 (\textit{mt5bridge}). \\
+Março & Concepção da arquitetura em contêineres Docker, ambientação Linux/Wine e integração inicial com o \textit{pipeline} de aquisição do MetaTrader 5 (\textit{feeder}, ou \textit{mt5bridge}). \\
 \hline
 Abril & Implementação da camada de persistência em PostgreSQL/TimescaleDB com suporte a hyper-tabelas e mecanismo de \textit{Upsert} para garantia de idempotência. \\
 \hline
 Maio & Desenvolvimento da API assíncrona FastAPI (REST), implementação do serviço gRPC com contratos Protocol Buffers (.proto) e controle de acesso via JWT/Supabase. \\
 \hline
-Junho & Implementação de mecanismos de disponibilidade e testes: criação de testes unitários com \texttt{pytest} e configuração de rotinas de CI via GitHub Actions. \\
+Junho & Implementação de mecanismos de estabilidade e testes: criação de testes unitários com \texttt{pytest} e configuração de rotinas de CI via GitHub Actions. \\
 \hline
-Julho -- Agosto & Planejamento metodológico e execução dos ensaios experimentais de desempenho de rede (Cenários 1, 2, 3a e 3b) avaliando latência, \textit{throughput} e consumo de banda. \\
+Julho -- Agosto & Planejamento metodológico e execução dos ensaios experimentais de desempenho de rede (Cenários 1, 2, 3a, 3b e 3c) avaliando latência, \textit{throughput} e volume de dados recebido por consulta. \\
 \hline
 Setembro & Análise quantitativa dos resultados comparativos entre protocolos e avaliação dos impactos organizacionais e de maturidade de processos na equipe do laboratório. \\
 \hline
@@ -33,7 +34,9 @@ Outubro & Avaliação de conformidade legal (LGPD, B3 e CVM), envio de consulta 
 \hline
 Novembro & Redação integral e consolidação dos capítulos da monografia (Fundamentação, Metodologia, Resultados e Conclusão) e alinhamento com as normas ABNT. \\
 \hline
-Dezembro & Revisão final do documento com a orientação acadêmica, ajustes pós-revisão técnica e preparação da apresentação para a banca examinadora. \\
+Dezembro (1 a 5) & Revisão final do documento com a orientação acadêmica, ajustes pós-revisão técnica e preparação da apresentação para a banca examinadora. \\
+\hline
+06 de Dezembro & Ajustes finais: revisão do sumário e do cronograma, remoção de páginas em branco e verificação de apêndices e anexos. \\
 \hline
 11 de Dezembro & Entrega formal da versão definitiva do Trabalho de Conclusão de Curso (TCC) e encerramento das atividades do projeto. \\
 \hline
@@ -46,3 +49,5 @@ Dezembro & Revisão final do documento com a orientação acadêmica, ajustes p�
     \includegraphics[width=\textwidth,height=0.32\textheight,keepaspectratio]{assets/IMG-12.jpg}
     \label{fig:roadmap_2026}
 \end{figure}
+
+\end{apendicesenv}

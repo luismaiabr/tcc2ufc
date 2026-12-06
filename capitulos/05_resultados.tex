@@ -4,116 +4,278 @@ A condução deste trabalho proporcionou resultados tanto técnicos quanto organ
 
 \section{Análise quantitativa de \textit{performance} de comunicação}
 
-Para avaliar empiricamente as vantagens de cada protocolo implementado, foram conduzidos testes comparando a abordagem HTTPS RESTful tradicional, gRPC-Web e gRPC puro. Os ensaios levaram em conta fatores de distorção, tais como como o aquecimento de conexões (DNS, \textit{Handshake} TCP e TLS/SSL) e a flutuação natural de latência de rede, empregando técnicas de \textit{warmup} e intercalação de requisições. Para fins práticos de análise, os testes foram focados em contrastar duas situações diametralmente opostas de demanda: o baixo volume cotidiano e o tráfego de maior volume de dados.
+Para avaliar empiricamente as vantagens de cada protocolo implementado, foram conduzidos testes comparando a abordagem HTTPS RESTful tradicional, gRPC-Web e gRPC nativo. Esta seção descreve o ambiente, o procedimento e o cálculo das métricas, a fim de que o experimento possa ser reproduzido, e em seguida apresenta os resultados de cada cenário.
+
+\subsection{Ambiente e procedimento experimental}
+\label{sec:ambiente_experimento}
+
+\textbf{Equipamento e rede.} O cliente de teste foi executado em um computador pessoal com processador Intel Core i5-1135G7 (11ª geração, 4 núcleos e 8 \textit{threads}, 2,4~GHz), 24~GB de memória RAM e sistema operacional Windows~11, utilizando o ambiente Node.js. A conexão com a Internet era residencial (provedor Brisanet), estável, de 700~Mbps. O servidor testado foi o \textit{qData\_service} em produção, no domínio \texttt{uptoken.cloud}, acessado pela Internet pública, isto é, os resultados incluem a latência de rede real entre o cliente e o servidor, e não um ambiente de laboratório isolado. Não foram registradas as especificações do servidor nem a carga concorrente de outros usuários durante as medições, o que constitui uma limitação (ver Seção~\ref{sec:ameacas_benchmark}).
+
+\textbf{Dados consultados.} Todas as consultas utilizaram o contrato futuro de Mini-Índice \texttt{WING26} (barras OHLC com \textit{timeframe} M1). Quando a janela atravessa o vencimento do contrato (dia 15 do mês par, às 18h UTC), o cliente divide a consulta em segmentos e consulta o contrato seguinte (\texttt{WINJ26}); isso ocorre nos Cenários 3b e 3c. Foram definidos cinco cenários de janela fixa, descritos na Tabela~\ref{tab:cenarios-definicao}. Ressalta-se que a janela de cada cenário é fixa e idêntica nas repetições e nos três protocolos, e não aleatória.
+
+\begin{table}[H]
+  \centering
+  \caption{Definição dos cenários de teste (horários em UTC, ano de 2026).}
+  \label{tab:cenarios-definicao}
+  \begin{tabular}{llll}
+    \toprule
+    \textbf{Cenário} & \textbf{Início} & \textbf{Fim} & \textbf{Barras retornadas} \\
+    \midrule
+    1 (baixo volume)         & 05/01, 13:00 & 05/01, 13:30 & 31 \\
+    2 (volume intermediário) & 05/01, 13:00 & 05/01, 18:00 & 301 \\
+    3a (alto volume)         & 05/01, 13:00 & 15/02, 13:00 & 16.865 \\
+    3b (alto volume)         & 05/01, 13:00 & 01/03, 13:00 & 20.820 \\
+    3c (alto volume)         & 05/01, 13:00 & 01/04, 13:00 & 33.291 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Como as consultas foram feitas.} Cada protocolo foi consumido por um cliente escrito em Node.js, autenticado por um \textit{token} JWT obtido uma única vez antes dos testes, de modo que a autenticação não entra na latência medida. No HTTPS, o cliente chama o \textit{endpoint} REST \texttt{/api/v1/distribution/ohlc} com \texttt{limit=2000} e \textit{offset} crescente, repetindo requisições sequenciais até esgotar os dados, com conexões persistentes (\textit{keep-alive}); os corpos são JSON. No gRPC nativo, utiliza-se a biblioteca \texttt{@grpc/grpc-js} com TLS e uma única chamada de \textit{server-streaming} (\texttt{StreamOHLC}) por segmento de contrato, reaproveitando o mesmo canal. No gRPC-Web, o cliente envia a requisição \texttt{StreamOHLC} em formato gRPC-Web sobre HTTPS e lê a resposta completa de cada segmento antes de decodificá-la; portanto, ao contrário do gRPC nativo, não processa as mensagens incrementalmente, e seu desempenho deve ser interpretado com essa ressalva.
+
+\textbf{Repetições e ordem de execução.} Cada combinação de cenário e protocolo foi executada \textbf{5 vezes} (sem repetições descartadas além do aquecimento), precedidas de uma fase de aquecimento (\textit{warmup}) com 3 chamadas descartáveis por protocolo, após resolução prévia de DNS, para reduzir o efeito de DNS, \textit{handshakes} TCP/TLS e inicialização de canais. A execução foi sequencial: para cada cenário, executaram-se as 5 repetições do HTTPS, depois do gRPC-Web e depois do gRPC nativo, sem paralelismo, com pausa de 2~s e coleta de lixo forçada entre protocolos. Não houve nova tentativa (\textit{retry}) em caso de falha; nenhuma falha ocorreu (taxa de erro nula em todos os cenários). Ressalta-se que, por executarem em blocos consecutivos, os protocolos não foram intercalados requisição a requisição, e portanto variações de rede ao longo do tempo podem afetar um protocolo mais que outro.
+
+\textbf{Cálculo das métricas.} Em cada repetição, a latência é o tempo, medido com o relógio de alta resolução do Node.js (\texttt{performance.now()}), desde o início da consulta até o recebimento do último dado, incluindo todas as requisições paginadas e a decodificação (\textit{parsing}) das barras. O TTFB (\textit{time to first byte}) é o tempo até a primeira resposta: cabeçalhos da primeira requisição, no HTTPS e no gRPC-Web, ou primeira mensagem do \textit{stream}, no gRPC nativo. A vazão é o número de barras recebidas dividido pela latência em segundos. O tamanho da resposta é a soma dos bytes recebidos: corpo JSON no HTTPS e corpo da resposta (quadros gRPC-Web) no gRPC-Web; no gRPC nativo, a biblioteca não expõe os bytes recebidos, e o valor é uma estimativa de 100~bytes por barra, portanto não comparável diretamente aos demais. \textbf{O que forma cada resultado.} Cada valor de cada tabela é calculado sobre \textbf{5 medições}, uma por repetição, e cada medição corresponde a uma consulta completa (e não a uma única requisição de rede): no HTTPS, ela reúne todas as requisições paginadas necessárias (por exemplo, ao menos 9 requisições no Cenário 3a, com 16.865 barras e páginas de até 2.000, e ao menos 11 e 17 nos Cenários 3b e 3c, acrescidas de uma por mudança de contrato); no gRPC e no gRPC-Web, ela corresponde a uma chamada por segmento de contrato (uma no Cenário 3a e duas nos Cenários 3b e 3c, com os contratos \texttt{WING26} e \texttt{WINJ26}). As 3 chamadas de aquecimento não entram nos resultados. Assim, todos os protocolos e cenários possuem o mesmo número de medições (5), mas o trabalho executado por medição difere entre HTTPS e gRPC, o que é parte da comparação. Como a vazão e o TTFB são calculados em cada medição e depois promediados, a vazão média apresentada é a média das 5 vazões individuais, e não o total de barras dividido pela latência média.
+
+\textbf{Estatísticas e percentis.} Sobre as 5 medições calculam-se média, mediana, mínimo, máximo e desvio padrão amostral (denominador $n-1$). A mediana é o terceiro valor da amostra ordenada. Os percentis 95 e 99 foram calculados no \textit{benchmark} pelo índice $\lfloor n\,p\rfloor$ sobre a amostra ordenada (ou seja, pelo método do posto mais próximo, sem interpolação); com $n=5$, esse índice aponta o maior valor, de modo que ambos coincidem com o máximo e, por isso, não são exibidos nas tabelas. Todos os cenários usam o mesmo conjunto de métricas (as mesmas linhas nas Tabelas~\ref{tab:cenario1-summary} a~\ref{tab:cenario3c-summary}), para que possam ser comparados diretamente; a única exceção é o tamanho da resposta do gRPC nativo, que é estimado e não medido, como indicado nas tabelas. Os dados brutos de cada repetição e os resumos foram salvos em arquivos JSON, e o código-fonte do \textit{benchmark} está no repositório \texttt{performancegrpcvshttp} do projeto.
 
 \subsection{Cenário 1 — Baixo Volume}
 \label{sec:cenario1}
 
-O primeiro cenário simula respostas de carga pequena representando consultas de poucos dias. Este é o caso de uso mais comum na utilização diária da API por clientes finais. A latência média observada revelou tempos de resposta muito baixos para todos os protocolos.
-
+O primeiro cenário simula consultas de poucos minutos (31 barras), representando o uso mais simples da API.
 \begin{table}[H]
   \centering
-  \caption{Cenário 1 — Baixo Volume: latência média agregada (poucos dias).}
+  \caption{Cenário 1 — Baixo Volume: métricas por protocolo (5 repetições, 31 barras).}
   \label{tab:cenario1-summary}
-  \begin{tabular}{l S[table-format=3.2] S[table-format=3.2] S[table-format=3.2]}
+  \begin{tabular}{lrrr}
     \toprule
-    \textbf{Métrica} & {\textbf{HTTPS}} & {\textbf{gRPC-Web}} & {\textbf{gRPC Puro}} \\
+    \textbf{Métrica} & \textbf{HTTPS} & \textbf{gRPC-Web} & \textbf{gRPC Nativo} \\
     \midrule
-    Latência média (ms) & 45,2 & 38,5 & 30,1 \\
+    Repetições válidas & 5 & 5 & 5 \\
+    Barras por execução & 31 & 31 & 31 \\
+    Latência média (ms) & 182,24 & 224,44 & 198,53 \\
+    Latência mediana (ms) & 169,48 & 205,78 & 186,58 \\
+    Latência mínima (ms) & 157,18 & 198,98 & 174,60 \\
+    Latência máxima (ms) & 219,54 & 273,40 & 226,67 \\
+    Desvio padrão da latência (ms) & 28,24 & 31,36 & 24,47 \\
+    TTFB médio (ms) & 180,95 & 200,84 & 171,47 \\
+    Tamanho da resposta (KB) & 7,23 & 2,11 & 3,03$^{*}$ \\
+    Vazão média (barras/s) & 173,26 & 140,12 & 158,00 \\
+    Taxa de erro & 0 & 0 & 0 \\
     \bottomrule
   \end{tabular}
+  \par\smallskip{\footnotesize $^{*}$ Valor estimado (100~bytes por barra), e não medido.}
 \end{table}
 
-% ─── Cenário 2 ────────────────────────────────────────────────────────────────
-\subsection{Cenário 2 — Volume Intermediário (Aleatório A)}
+\subsection{Cenário 2 — Volume Intermediário}
 \label{sec:cenario2}
 
-O segundo cenário simula consultas de volume intermediário, representando janelas de pregão mais extensas. Cada execução retornou \textbf{301~barras} OHLC~M1 — correspondendo a aproximadamente 5~horas de dados de mercado. O aumento de volume permite observar como cada protocolo escala a partir da latência de base observada no Cenário~1, especialmente no que diz respeito ao throughput e ao tamanho do payload.
-
+O segundo cenário simula uma janela de aproximadamente 5~horas de pregão, com \textbf{301~barras} OHLC~M1 por execução.
 \begin{table}[H]
   \centering
-  \caption{Cenário~2 — Volume Intermediário: métricas agregadas
-    (301~barras/execução).}
+  \caption{Cenário 2 — Volume Intermediário: métricas por protocolo (5 repetições, 301 barras).}
   \label{tab:cenario2-summary}
-  \begin{tabular}{l S[table-format=4.2] S[table-format=4.2] S[table-format=4.2]}
+  \begin{tabular}{lrrr}
     \toprule
-    \textbf{Métrica} & {\textbf{HTTPS}} & {\textbf{gRPC-Web}} & {\textbf{gRPC Nativo}} \\
+    \textbf{Métrica} & \textbf{HTTPS} & \textbf{gRPC-Web} & \textbf{gRPC Nativo} \\
     \midrule
-    Latência média (ms)        & 207,19  & 314,18  & 241,69  \\
-    Latência mediana (ms)      & 187,37  & 342,50  & 238,01  \\
-    Percentil 95 (ms)          & 296,83  & 394,59  & 287,05  \\
-    Percentil 99 (ms)          & 296,83  & 394,59  & 287,05  \\
-    Latência mínima (ms)       & 174,21  & 209,40  & 210,18  \\
-    Latência máxima (ms)       & 296,83  & 394,59  & 287,05  \\
-    Throughput médio (bars/s)  & 1508,08 & 1012,86 & 1258,20 \\
-    Total de barras recebidas  & {1.505}    & {1.505}    & {1.505}    \\
-    Barras por execução        & {301}     & {301}     & {301}     \\
-    Taxa de erro               & {0}       & {0}       & {0}       \\
+    Repetições válidas & 5 & 5 & 5 \\
+    Barras por execução & 301 & 301 & 301 \\
+    Latência média (ms) & 207,19 & 314,18 & 241,69 \\
+    Latência mediana (ms) & 187,37 & 342,50 & 238,01 \\
+    Latência mínima (ms) & 174,21 & 209,40 & 210,18 \\
+    Latência máxima (ms) & 296,83 & 394,59 & 287,05 \\
+    Desvio padrão da latência (ms) & 50,65 & 77,22 & 28,15 \\
+    TTFB médio (ms) & 182,60 & 200,70 & 167,89 \\
+    Tamanho da resposta (KB) & 70,09 & 20,03 & 29,39$^{*}$ \\
+    Vazão média (barras/s) & 1.508,08 & 1.012,86 & 1.258,20 \\
+    Taxa de erro & 0 & 0 & 0 \\
     \bottomrule
   \end{tabular}
+  \par\smallskip{\footnotesize $^{*}$ Valor estimado (100~bytes por barra), e não medido.}
 \end{table}
 
-% ─── Cenário 3a ───────────────────────────────────────────────────────────────
-\subsection{Cenário 3a — Alto Volume (Janela de 2 meses)}
+\subsection{Cenário 3a — Alto Volume (aproximadamente 6 semanas)}
 \label{sec:cenario3a}
 
-Este cenário introduz um alto volume de dados com uma janela de consulta de aproximadamente 2~meses (01/01/2026 a 01/03/2026). Cada execução retornou \textbf{16.865~barras} OHLC~M1. Neste contexto, a diferença arquitetural entre os protocolos se torna mais evidente: o HTTPS/REST necessita de múltiplas requisições paginadas para obter o conjunto completo de dados, enquanto os protocolos gRPC utilizam \textit{server-streaming} em uma única chamada.
-
-A análise empírica deste cenário demonstra de forma contundente a superioridade do gRPC no tráfego para requisições maiores. Conforme observado na Tabela \ref{tab:cenario3a-summary}, a latência média do gRPC nativo (~4.264 ms) foi equivalente a quase metade da latência observada no protocolo HTTPS (~8.145 ms), refletindo ganhos expressivos de throughput e eficiência.
-
+Este cenário consulta cerca de 6~semanas (05/01 a 15/02/2026), retornando \textbf{16.865~barras} por execução. O HTTPS/REST necessita de múltiplas requisições paginadas (\texttt{limit=2000}), enquanto os protocolos gRPC utilizam \textit{server-streaming} em uma chamada por segmento de contrato.
 \begin{table}[H]
   \centering
-  \caption{Cenário~3a — Alto Volume (2~meses): métricas agregadas
-    (16.865~barras/execução).}
+  \caption{Cenário 3a — Alto Volume: métricas por protocolo (5 repetições, 16.865 barras).}
   \label{tab:cenario3a-summary}
-  \begin{tabular}{l S[table-format=5.2] S[table-format=5.2] S[table-format=5.2]}
+  \begin{tabular}{lrrr}
     \toprule
-    \textbf{Métrica} & {\textbf{HTTPS}} & {\textbf{gRPC-Web}} & {\textbf{gRPC Nativo}} \\
+    \textbf{Métrica} & \textbf{HTTPS} & \textbf{gRPC-Web} & \textbf{gRPC Nativo} \\
     \midrule
-    Latência média (ms)        & 8145,18 & 4259,45 & 4264,11 \\
-    Latência mediana (ms)      & 7219,69 & 3993,21 & 4150,32 \\
-    Percentil 95 (ms)          & 11877,38 & 5522,02 & 4837,24 \\
-    Percentil 99 (ms)          & 11877,38 & 5522,02 & 4837,24 \\
-    Latência mínima (ms)       & 6963,56 & 3473,75 & 4035,85 \\
-    Latência máxima (ms)       & 11877,38 & 5522,02 & 4837,24 \\
-    Throughput médio (bars/s)  & 2156,82 & 4070,72 & 3972,01 \\
-    Total de barras recebidas  & {84.325}   & {84.325}   & {84.325}   \\
-    Barras por execução        & {16.865}   & {16.865}   & {16.865}   \\
-    Taxa de erro               & {0}       & {0}       & {0}       \\
+    Repetições válidas & 5 & 5 & 5 \\
+    Barras por execução & 16.865 & 16.865 & 16.865 \\
+    Latência média (ms) & 4.122,74 & 4.631,74 & 3.626,21 \\
+    Latência mediana (ms) & 4.105,85 & 4.470,21 & 3.577,79 \\
+    Latência mínima (ms) & 3.865,24 & 3.684,30 & 2.987,51 \\
+    Latência máxima (ms) & 4.316,11 & 5.786,77 & 4.209,25 \\
+    Desvio padrão da latência (ms) & 181,08 & 868,36 & 478,98 \\
+    TTFB médio (ms) & 251,01 & 227,74 & 229,62 \\
+    Tamanho da resposta (KB) & 3.924,94 & 1.118,55 & 1.646,97$^{*}$ \\
+    Vazão média (barras/s) & 4.097,14 & 3.743,26 & 4.718,20 \\
+    Taxa de erro & 0 & 0 & 0 \\
     \bottomrule
   \end{tabular}
+  \par\smallskip{\footnotesize $^{*}$ Valor estimado (100~bytes por barra), e não medido.}
+\end{table}
+
+\subsection{Cenários 3b e 3c — Volumes Crescentes}
+\label{sec:cenario3bc}
+
+Os Cenários 3b (até 01/03/2026, 20.820 barras) e 3c (até 01/04/2026, 33.291 barras) ampliam a janela do Cenário 3a, mantendo o mesmo início e o mesmo procedimento.
+\begin{table}[H]
+  \centering
+  \caption{Cenário 3b — Alto Volume: métricas por protocolo (5 repetições, 20.820 barras).}
+  \label{tab:cenario3b-summary}
+  \begin{tabular}{lrrr}
+    \toprule
+    \textbf{Métrica} & \textbf{HTTPS} & \textbf{gRPC-Web} & \textbf{gRPC Nativo} \\
+    \midrule
+    Repetições válidas & 5 & 5 & 5 \\
+    Barras por execução & 20.820 & 20.820 & 20.820 \\
+    Latência média (ms) & 4.593,25 & 6.678,30 & 6.476,65 \\
+    Latência mediana (ms) & 4.410,40 & 6.360,09 & 6.566,02 \\
+    Latência mínima (ms) & 4.258,79 & 5.526,50 & 4.990,53 \\
+    Latência máxima (ms) & 5.140,52 & 8.660,46 & 8.435,43 \\
+    Desvio padrão da latência (ms) & 362,55 & 1.174,62 & 1.363,42 \\
+    TTFB médio (ms) & 258,37 & 243,32 & 193,10 \\
+    Tamanho da resposta (KB) & 4.845,41 & 1.380,91 & 2.033,20$^{*}$ \\
+    Vazão média (barras/s) & 4.554,44 & 3.186,21 & 3.328,14 \\
+    Taxa de erro & 0 & 0 & 0 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip{\footnotesize $^{*}$ Valor estimado (100~bytes por barra), e não medido.}
+\end{table}
+\begin{table}[H]
+  \centering
+  \caption{Cenário 3c — Alto Volume: métricas por protocolo (5 repetições, 33.291 barras).}
+  \label{tab:cenario3c-summary}
+  \begin{tabular}{lrrr}
+    \toprule
+    \textbf{Métrica} & \textbf{HTTPS} & \textbf{gRPC-Web} & \textbf{gRPC Nativo} \\
+    \midrule
+    Repetições válidas & 5 & 5 & 5 \\
+    Barras por execução & 33.291 & 33.291 & 33.291 \\
+    Latência média (ms) & 7.794,39 & 7.816,05 & 7.825,29 \\
+    Latência mediana (ms) & 7.997,10 & 7.446,66 & 6.630,41 \\
+    Latência mínima (ms) & 7.227,47 & 6.419,40 & 5.610,33 \\
+    Latência máxima (ms) & 8.298,17 & 9.901,80 & 13.154,99 \\
+    Desvio padrão da latência (ms) & 451,77 & 1.370,56 & 3.031,13 \\
+    TTFB médio (ms) & 291,14 & 230,18 & 197,96 \\
+    Tamanho da resposta (KB) & 7.749,98 & 2.210,54 & 3.251,07$^{*}$ \\
+    Vazão média (barras/s) & 4.282,83 & 4.358,38 & 4.640,23 \\
+    Taxa de erro & 0 & 0 & 0 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip{\footnotesize $^{*}$ Valor estimado (100~bytes por barra), e não medido.}
 \end{table}
 
 \begin{figure}[!htb]
     \centering
-    \caption{Comparativo de latência média entre protocolos (Cenários 1, 2 e 3a).}
-    \includegraphics[width=\textwidth,height=0.32\textheight,keepaspectratio]{assets/IMG-01.jpg}
+    \caption{Latência média por protocolo e cenário (média de 5 repetições; eixo vertical em escala logarítmica).}
+    \includegraphics[width=\textwidth,height=0.36\textheight,keepaspectratio]{assets/fig_latencia_media.png}
     \label{fig:latencia_protocolos}
 \end{figure}
 
 \begin{figure}[!htb]
     \centering
-    \caption{Vazão de dados (\textit{throughput}) em barras por segundo.}
-    \includegraphics[width=\textwidth,height=0.32\textheight,keepaspectratio]{assets/IMG-02.jpg}
+    \caption{Vazão média (\textit{throughput}) em barras por segundo (média de 5 repetições).}
+    \includegraphics[width=\textwidth,height=0.36\textheight,keepaspectratio]{assets/fig_vazao_media.png}
     \label{fig:vazao_barras_segundo}
 \end{figure}
+
+\subsection{Discussão dos resultados e ameaças à validade}
+\label{sec:ameacas_benchmark}
+
+A Tabela~\ref{tab:sintese-protocolos} resume qual protocolo obteve o melhor valor médio em cada medida. Não há um protocolo melhor em todas as medidas: o resultado depende do volume consultado e da métrica considerada.
+
+\begin{table}[H]
+  \centering
+  \caption{Protocolo com melhor valor médio por medida e cenário (5 repetições; diferenças pequenas devem ser lidas como empate técnico).}
+  \label{tab:sintese-protocolos}
+  \begin{tabular}{lllll}
+    \toprule
+    \textbf{Cenário} & \textbf{Menor latência} & \textbf{Maior vazão} & \textbf{Menor TTFB} & \textbf{Menor resposta} \\
+    \midrule
+    1  & HTTPS & HTTPS & gRPC nativo & gRPC-Web \\
+    2  & HTTPS & HTTPS & gRPC nativo & gRPC-Web \\
+    3a & gRPC nativo & gRPC nativo & gRPC-Web (empate com nativo) & gRPC-Web \\
+    3b & HTTPS & HTTPS & gRPC nativo & gRPC-Web \\
+    3c & HTTPS (empate com gRPC) & gRPC nativo & gRPC nativo & gRPC-Web \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Baixo e médio volume (Cenários 1 e 2).} O HTTPS apresentou a menor latência média (182,24 e 207,19~ms, contra 198,53 e 241,69~ms do gRPC nativo e 224,44 e 314,18~ms do gRPC-Web) e a maior vazão. O gRPC nativo teve o menor TTFB.
+
+\textbf{Alto volume (Cenários 3a, 3b e 3c).} Os protocolos gRPC superaram o HTTPS em algumas medidas. No Cenário 3a, o gRPC nativo foi o mais rápido (3.626,21~ms, contra 4.122,74~ms do HTTPS e 4.631,74~ms do gRPC-Web) e teve a maior vazão (4.718,20 contra 4.097,14~barras/s no HTTPS). No Cenário 3c, a latência foi praticamente a mesma nos três protocolos (cerca de 7.800~ms), mas o gRPC nativo teve a maior vazão média (4.640,23 contra 4.282,83~barras/s) e, em todos os cenários de alto volume, o TTFB dos protocolos gRPC foi menor que o do HTTPS (por exemplo, 198 contra 291~ms no Cenário 3c). Em contrapartida, no Cenário 3b o HTTPS foi claramente mais rápido (4.593,17~ms, contra 6.476,57~ms do gRPC nativo e 6.678,27~ms do gRPC-Web), e o gRPC teve maior variabilidade entre repetições (por exemplo, desvio padrão de 478,98~ms do gRPC nativo no Cenário 3a, contra 181,08~ms do HTTPS).
+
+\textbf{Volume de dados recebido.} A vantagem mais consistente dos protocolos gRPC foi o tamanho da resposta: no gRPC-Web, entre cerca de 2,2 e 3,5 vezes menor que o JSON do HTTPS (por exemplo, 1.118,55~KB contra 3.924,94~KB no Cenário 3a). No gRPC nativo, esse valor é estimado, e não deve ser tomado como medição.
+
+Em síntese, nos dados medidos o gRPC teve ganhos pontuais de latência e vazão em alto volume e ganhos consistentes de tamanho de resposta, enquanto o HTTPS foi melhor em baixo volume, em um dos cenários de alto volume e em regularidade entre repetições.
+
+Com apenas 5 repetições por combinação, e desvios padrão elevados nos Cenários 3b e 3c (por exemplo, 3.031,13~ms no gRPC nativo do Cenário 3c, influenciado por uma execução de 13.154,99~ms), as diferenças entre protocolos devem ser tratadas como indícios, e não como conclusões estatisticamente robustas. Constituem ameaças adicionais: o teste foi realizado a partir de um único cliente e de uma única rede residencial, com o servidor em produção e sujeito a carga de terceiros; os protocolos foram executados em blocos consecutivos, e não intercalados; o tamanho da resposta do gRPC nativo é estimado; o cliente gRPC-Web não processa a resposta incrementalmente; e as diferenças entre cenários de volume também refletem a mudança de contrato (\texttt{WING26} para \texttt{WINJ26}) nos Cenários 3b e 3c.
+
 
 \FloatBarrier
 \section{Avaliação Qualitativa dos Protocolos de Comunicação}
 
-Durante o desenvolvimento, observou-se que alguns aspectos da arquitetura e modelagem propostas se comportaram de forma diferente da esperada sob condições reais. Nesse sentido, a tentativa de utilização do protocolo gRPC para propiciar uma transferência de dados mais veloz mostrou-se inadequada para a API pública, uma vez que as séries temporais diárias solicitadas não ultrapassaram alguns kilobytes de tamanho.
+Durante o desenvolvimento, observou-se que alguns aspectos da arquitetura e modelagem propostas se comportaram de forma diferente da esperada sob condições reais. Nesse sentido, a tentativa de utilização do protocolo gRPC para propiciar uma transferência de dados mais veloz não trouxe ganho prático para o uso cotidiano da API pública, uma vez que as séries temporais diárias solicitadas não ultrapassaram alguns kilobytes de tamanho; os ganhos medidos do gRPC ocorreram em consultas de alto volume (ver Seção~\ref{sec:ameacas_benchmark}).
 
-A esse respeito, o protocolo HTTPS tradicional demonstrou superioridade por diversos motivos: (1) possibilitou uma implementação muito mais fácil nos ambientes locais dos clientes; (2) a curva de aprendizado para discentes iniciantes que desejavam consumir a API apresentou-se consideravelmente menor; e (3) o tempo gasto de preparação ("\textit{overhead}" de comunicação) para que o cliente começasse a receber os dados do servidor foi significativamente melhor no HTTPS em comparação ao gRPC-Web.
+A esse respeito, o protocolo HTTPS tradicional demonstrou superioridade por diversos motivos: (1) possibilitou uma implementação muito mais fácil nos ambientes locais dos clientes; (2) a curva de aprendizado para discentes iniciantes que desejavam consumir a API apresentou-se consideravelmente menor; e (3) o tempo gasto de preparação ("\textit{overhead}" de comunicação) para que o cliente começasse a receber os dados do servidor foi ligeiramente menor no HTTPS em comparação ao gRPC-Web (TTFB médio de 181 e 201~ms, respectivamente, no Cenário 1).
+
+\subsection{Estabilidade: Estado Atual e Planejamento}
+\label{sec:alta_disponibilidade}
+
+Os experimentos desta seção concentram-se no desempenho dos protocolos; a estabilidade, por sua vez, foi abordada apenas de forma inicial. Não foram medidos o tempo de disponibilidade (\textit{uptime}) do serviço nem o tempo de recuperação após falhas, e por isso este trabalho não promete alta disponibilidade. O primeiro passo concreto foi a implementação de testes automatizados (\texttt{pytest}) integrados a fluxos de integração contínua (GitHub Actions), cujo propósito é evitar que alterações defeituosas cheguem ao ambiente de produção e causem indisponibilidade durante \textit{deploys}. Reconhece-se, contudo, que isso reduz uma causa de indisponibilidade, mas não equivale a uma arquitetura redundante ou tolerante a falhas. Os testes automatizados executados verificam o comportamento lógico da API e da persistência a cada alteração de código; não são testes de disponibilidade.
+
+Como evolução, \textbf{planeja-se} (não implementado) o seguinte:
+\begin{itemize}
+    \item \textbf{\textit{Deploy} automático:} uso de um mecanismo de monitoramento de arquivos (\textit{watch files}) no servidor, que acionará o \textit{deploy} automaticamente apenas quando os \textit{pull requests} forem aprovados nos testes automatizados, reduzindo intervenções manuais e o tempo de indisponibilidade em atualizações;
+    \item \textbf{Observabilidade:} adoção de uma ferramenta básica de monitoramento, como o Uptime Kuma, de código aberto e com consumo típico de memória na faixa de 100 a 200~MB, mantendo-se abaixo do limite de 350~MB de RAM estipulado para o servidor do projeto (valor a ser confirmado na implantação). Ela permitirá verificar periodicamente os \textit{endpoints}, registrar quedas e emitir alertas, fornecendo a base para medir o tempo de disponibilidade e de recuperação do serviço em trabalhos futuros.
+\end{itemize}
 
 \subsection{Adoção pelos Usuários e Impacto Prático}
+\label{sec:adocao}
 
-O projeto cumpriu sua proposta de prover acesso de alta disponibilidade a dados para os membros internos do laboratório, provando-se útil na prática. O número de clientes consumindo os dados do sistema por meio de experimentos — frequentemente implementados através de \textit{scripts} focados em análises matemáticas e estatísticas, e não estritamente em engenharia de software — aumentou gradualmente.
+O qData é utilizado atualmente por dois \textit{clients} (aplicações) e por dois pesquisadores que o consomem diretamente pela API. Os \textit{clients} são: (i) a ferramenta de correlações com \textit{bootstrap}, desenvolvida por Marcos Muniz, e (ii) o \textit{dashboard}; cada um deles atende, por sua vez, seus próprios usuários no laboratório. Os pesquisadores que usam a API diretamente, em \textit{scripts} de análises matemáticas e estatísticas, são Vitor e Camila Virna. Em síntese, a avaliação de adoção refere-se a duas aplicações (e aos usuários dessas aplicações) e a dois usuários diretos da API; não foi feito um levantamento do número total de usuários finais dos \textit{clients}.
 
-Além disso, o serviço passou a ser adotado sistematicamente por aplicações em nuvem hospedadas no laboratório. Como exemplos práticos de adoção bem-sucedida, destacam-se a aplicação de cálculo de correlações com \textit{bootstrap}, sob a condução de Marcos Muniz, e os experimentos estatísticos realizados pelo discentes Vitor. Como resultado dessa experiência, atualmente, emergiu um estudo por parte de discentes do projeto com o intuito de produzir uma API de alto desempenho baseada no qData, com granularidade de dados na ordem de microssegundos.
+Cabe ressaltar como esse impacto foi observado: por acompanhamento do uso real da API em produção e pelo \textit{feedback} informal dos usuários, e não por pesquisa de satisfação, questionário ou medição sistemática (como tempo economizado por pesquisador ou número de requisições por usuário). Assim, a afirmação de utilidade prática deve ser entendida como uma evidência qualitativa e de escala pequena, restrita ao contexto do LTI (ver ameaças à validade externa na Seção~\ref{sec:ameacas_benchmark}). Também não se mediu quantitativamente o efeito do qData sobre a organização do laboratório; as iniciativas descritas na subseção seguinte são relatos do autor, e não resultados medidos.
+
+Como desdobramento dessa experiência, emergiu um estudo, por parte de discentes do projeto, com o intuito de produzir uma API de alto desempenho baseada no qData, com granularidade de dados na ordem de microssegundos.
+
+\subsection{Segurança do Acesso: Ativo, Testado e Planejado}
+\label{sec:seguranca}
+
+Esta subseção separa o que está ativo no sistema atual, o que foi testado e o que está apenas planejado, com base na implementação do qData e em seu conjunto de testes.
+
+\textbf{Ativo hoje.}
+\begin{itemize}
+    \item \textbf{Transporte:} o sistema opera sobre TLS (HTTPS e gRPC sobre TLS), atrás do Cloudflare e do \textit{proxy} reverso Traefik. Na configuração do serviço, os contêineres da aplicação não publicam portas diretamente no \textit{host}: o acesso ocorre exclusivamente pelo Traefik.
+    \item \textbf{Autenticação e autorização:} o \textit{endpoint} de emissão de \textit{token} exige usuário cadastrado e ativo, com permissão para o serviço requisitado (HTTPS ou gRPC), e senha válida. O \textit{token} JWT é assinado com algoritmo HS256 e expira, por padrão, em 60 minutos. As permissões de cada usuário são definidas no Supabase. Há ainda uma lista de origens permitidas (CORS).
+    \item \textbf{Guarda de credenciais:} as senhas dos usuários são armazenadas no Supabase apenas na forma de \textit{hash} (\textit{bcrypt}), nunca em texto claro. As chaves de assinatura dos \textit{tokens} e a chave de acesso ao Supabase ficam em variáveis de ambiente, definidas em arquivos \texttt{.env} excluídos do controle de versão, e os segredos do projeto são mantidos no gerenciador Bitwarden.
+\end{itemize}
+
+\textbf{O que foi testado.} Os testes automatizados (\texttt{pytest}, executados em integração contínua, com banco de dados efêmero e o Supabase simulado) verificam que: (i) a emissão de \textit{token} é negada para senha incorreta, usuário inexistente e usuário inativo; (ii) um usuário habilitado apenas para gRPC não obtém \textit{token} do serviço HTTPS; (iii) rotas protegidas rejeitam requisições sem \textit{token} ou com \textit{token} inválido; e (iv) o cadastro, a ativação e a desativação de usuários exigem \textit{token} válido e a permissão correspondente, sendo negados sem \textit{token}, com \textit{token} inválido ou com autorizador inativo. Não constam, neste trabalho, testes de penetração, varredura de vulnerabilidades ou de ataques de força bruta.
+
+\textbf{Problema conhecido no sistema atual.} Por um erro de implementação do autor, cada requisição aos \textit{endpoints} de dados, além de validar o \textit{token}, gera consultas de autenticação e de permissões ao banco de dados em nuvem (Supabase). Isso acrescenta latência a cada chamada e cria dependência da disponibilidade de um serviço externo. Planeja-se, como trabalho futuro, corrigir esse comportamento: as permissões do usuário serão codificadas no próprio \textit{token}, e a autenticação passará a ser feita por processamento lógico (validação da assinatura e da expiração do JWT), sem consulta ao banco a cada requisição. Em contrapartida, a revogação de acesso só terá efeito quando o \textit{token} expirar, o que recomenda manter uma expiração curta.
+
+\textbf{Riscos que permanecem enquanto a VPN não for implantada.}
+\begin{itemize}
+    \item os \textit{endpoints} da API continuam alcançáveis pela Internet pública, expostos a tentativas de força bruta sobre o \textit{endpoint} de autenticação; o código do serviço não implementa limitação de taxa de requisições, e eventuais proteções do Cloudflare não foram avaliadas neste trabalho;
+    \item a segurança depende de um único segredo simétrico de assinatura (HS256), compartilhado entre os serviços HTTPS e gRPC; o vazamento dessa única chave comprometeria ambos. Além disso, se a variável de ambiente correspondente não estiver definida, o serviço adota um valor padrão, o que exige cuidado na configuração;
+    \item a consulta ao banco a cada requisição pode ser explorada para sobrecarregar o serviço externo e deixa a API dependente do Supabase;
+    \item o sistema depende de terceiros (Cloudflare, Supabase) cuja disponibilidade e configuração não são controladas pelo projeto.
+\end{itemize}
+
+\textbf{Apenas planejado (não implementado).} A VPN com Tailscale, prevista para o início de janeiro de 2027, e o consequente fechamento dos \textit{endpoints} públicos; a autenticação por processamento lógico descrita acima; e o \textit{deploy} automático e a observabilidade (Seção~\ref{sec:alta_disponibilidade}). Mesmo após a VPN, a autenticação por JWT e a criptografia TLS serão mantidas.
 
 \subsection{Impactos Organizacionais e na Infraestrutura}
 
-No aspecto abstrato e organizacional, o presente projeto de software serviu como um importante ponto de partida para o cultivo de uma cultura de engenharia de software de alto padrão no ambiente do LTI. Desse desejo de rigor formal originaram-se diversas iniciativas paralelas:
+No aspecto abstrato e organizacional, o presente projeto de software serviu, segundo a percepção do autor e sem medição formal, como um ponto de partida para o cultivo de uma cultura de engenharia de software mais rigorosa no ambiente do LTI. Desse desejo de rigor formal originaram-se as seguintes iniciativas paralelas:
 
 \begin{itemize}
     \item A implantação de um roteador (\textit{proxy} reverso) de alto nível no servidor do projeto (Traefik), centralizando e garantindo segurança e roteamento adequado das requisições externas;

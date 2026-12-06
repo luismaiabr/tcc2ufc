@@ -1,11 +1,10 @@
 \begin{anexosenv}
-\partanexos
 \renewcommand{\thechapter}{\Roman{chapter}}
 
 \chapter{Corpo do e-mail de consulta à XP Investimentos e à MetaQuotes}
 \label{anexo:email}
 
-Este anexo apresenta o corpo do e-mail planejado para esclarecer, junto à corretora XP Investimentos e à fornecedora do MetaTrader 5 (MetaQuotes), o enquadramento do uso e da distribuição acadêmica dos dados de mercado, conforme discutido na Seção~\ref{sec:conformidade}.
+Este anexo apresenta o corpo do e-mail planejado para esclarecer, junto à corretora XP Investimentos e à fornecedora do MetaTrader 5 (MetaQuotes), o enquadramento do uso e da distribuição acadêmica dos dados de mercado, conforme discutido na Seção~\ref{sec:conformidade}. As respostas a essa consulta ainda não foram recebidas, de modo que o enquadramento do uso como interno e acadêmico permanece uma premissa não confirmada. Cabe registrar também que o texto do e-mail descreve o fluxo implementado inicialmente, no qual os dados são distribuídos imediatamente, por desconhecimento da regra de atraso mínimo de 15 minutos para dados em tempo real. O mecanismo de atraso (variável \texttt{DELAY=15} no arquivo \texttt{.env}) é apenas planejado e não está implementado.
 
 \vspace{1em}
 \begin{framed}
@@ -46,6 +45,7 @@ Sabemos que a B3 regula a distribuição e a redistribuição de \textit{market 
     \item Esse compartilhamento interno com pesquisadores configura redistribuição de dados de mercado nos termos da B3?
     \item Existe isenção, licença ou tratamento diferenciado para fins educacionais e de pesquisa acadêmica?
     \item Há limitações quanto ao armazenamento histórico dos dados, à sua granularidade e ao número de usuários com acesso?
+    \item É exigido atraso mínimo (por exemplo, 15 minutos) para a disponibilização interna de dados em tempo real aos pesquisadores? Esse atraso poderia ser adotado como condição para o uso acadêmico?
     \item Caso seja necessário formalizar o uso, qual é o procedimento e quem é o contato responsável?
 \end{enumerate}
 

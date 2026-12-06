@@ -8,7 +8,7 @@ Este capítulo encerra o trabalho, retomando os objetivos propostos e discutindo
 % - Afirme se os objetivos gerais e específicos definidos na introdução foram alcançados.
 % - Destaque o valor que a plataforma entregou (utilidade para os pesquisadores).
 
-A partir do estudo acadêmico realizado e do trabalho dedicado a este sistema enquanto atividade laboral no LTI, conclui-se que o projeto de criação de um núcleo de informações centralizado provou-se extremamente oportuno e altamente útil para seus usuários, sanando uma dor real dos pesquisadores no acesso a séries financeiras, a despeito da necessidade de ajustes, tais como a utilização de uma rede mais segura.
+A partir do estudo acadêmico realizado e do trabalho dedicado a este sistema enquanto atividade laboral no LTI, conclui-se que o projeto de criação de um núcleo de informações centralizado mostrou-se oportuno e útil para seus usuários atuais (dois \textit{clients} e dois pesquisadores que usam a API diretamente, conforme a Seção~\ref{sec:adocao}), atendendo a uma necessidade real dos pesquisadores no acesso a séries financeiras; essa utilidade foi observada qualitativamente, sem medição formal, a despeito da necessidade de ajustes, tais como a utilização de uma rede mais segura.
 
 \section{Análise Técnica: Performance vs. Conveniência}
 % SUGESTÃO DE CONTEÚDO: 
@@ -17,11 +17,11 @@ A partir do estudo acadêmico realizado e do trabalho dedicado a este sistema en
 
 Como visto, o uso do protocolo gRPC enquanto interface de API externa voltada a clientes finais (pesquisadores) não trouxe os benefícios práticos esperados em requisições cotidianas de baixo volume. O pequeno volume de dados e o \textit{overhead} de desenvolvimento (construção do código inicial) não compensam \textit{ainda}, em termos absolutos, a baixíssima curva de aprendizado e a conveniência do protocolo HTTPS. 
 
-No entanto, em cenários de alta demanda e tráfego massivo, a latência média do gRPC reduziu-se à metade em comparação ao HTTPS, comprovando reais ganhos de \textit{throughput}. Fica claro que existe um forte \textit{trade-off} entre a conveniência para prototipação (HTTPS) e o alto desempenho de rede (gRPC). 
+Nos cenários de maior volume (de 16.865 a 33.291 barras), os ensaios realizados, com 5 repetições por combinação e um único cliente, mostraram resultados mistos. O gRPC nativo foi mais rápido e teve maior vazão no Cenário 3a, teve a maior vazão no Cenário 3c (com latência equivalente à do HTTPS) e, junto com o gRPC-Web, apresentou menor tempo até o primeiro byte em todos os cenários de alto volume. O gRPC-Web trafegou entre cerca de 2,2 e 3,5 vezes menos bytes que o JSON do HTTPS. Por outro lado, o HTTPS foi mais rápido em baixo e médio volume e no Cenário 3b, e apresentou menor variabilidade entre repetições. Assim, o gRPC mostrou ganhos reais, porém parciais e dependentes do cenário, e não uma superioridade geral; como as diferenças são modestas diante da variabilidade observada, e o ambiente de teste tem limitações (Seção~\ref{sec:ameacas_benchmark}), elas devem ser tratadas como indícios, a confirmar com mais repetições, intercalação de requisições e clientes distintos. Fica, portanto, um \textit{trade-off} entre a conveniência e a regularidade do HTTPS, adequado ao uso cotidiano e à prototipação, e o menor volume de dados e os ganhos pontuais do gRPC em consultas volumosas.
 
 Uma questão crítica a se destacar, com respeito a trabalhos futuros, é que em aplicações de altíssimo desempenho, a adoção de uma arquitetura Feed Handler torna-se um padrão de mercado de altíssima valia. Nesse sentido, conector um agente de cálculos e inferências a um motor de obtenção de dados (Metatrader, DMA2, etc) é um gravíssimo anti-padrão de mercado.
 
-Em suma, percebe-se que o gRPC é mais adequado para comunicações menos dinâmicas, não sendo adequado para utilização em experimentos. Apesar do insucesso na utilização desse protocolo em uma API pública, o conhecimento adquirido foi extremamente proveitoso, e futuramente será utilizado para comunicação entre APIs de interface interna utilizadas no laboratório.
+Em suma, os resultados mostram que cada protocolo funciona melhor em situações diferentes. O HTTPS é mais simples de adotar e teve o melhor desempenho em consultas pequenas, sendo a escolha adequada ao uso cotidiano dos pesquisadores e à prototipação de experimentos. O gRPC pode ser vantajoso em consultas grandes, nas quais apresentou ganhos pontuais de latência e vazão, menor tempo até o primeiro byte e menor volume de dados trafegado, e também na comunicação interna entre serviços. Esses ganhos do gRPC são parciais e, diante das limitações do ambiente de teste, devem ser confirmados em ensaios mais robustos. O conhecimento adquirido será utilizado futuramente na comunicação entre APIs de interface interna do laboratório.
 
 \section{Impactos Organizacionais no LTI Finanças}
 % SUGESTÃO DE CONTEÚDO: 
@@ -32,16 +32,16 @@ Em relação ao impacto estrutural, as atividades formais de engenharia de softw
 
 Visualiza-se a forte necessidade de refinar os processos formais de \textit{onboarding} e documentação. Atualmente, a organização encontra-se em um nível de maturidade Parcialmente Gerenciado (PM) da pirâmide de maturidade de processos do \textit{MPS.Br}, sendo fundamental o estabelecimento de processos bem documentados para alcançar um nível "Gerenciado" (G), garantindo uma maior Orientação a Resultados (OR).
 
-\section{Trabalhos Futuros}
+\section{Trabalhos Futuros}\label{sec:trabalhos_futuros}
 % SUGESTÃO DE CONTEÚDO: 
 % - Enumere os próximos passos técnicos e organizacionais que não couberam no escopo atual.
 % - Sugira novas aplicações tecnológicas ou expansões.
 
 Como trabalhos futuros, propõem-se as seguintes iniciativas:
 \begin{itemize}
-    \item \textbf{Uso Estratégico do gRPC:} Recomenda-se aplicar o gRPC exclusivamente na comunicação interna de altíssimo rendimento entre microsserviços (como entre \textit{backends} e bancos de dados, sem exposição à Internet), evitando seu uso na prototipação de experimentos em Python ou para alimentar \textit{dashboards} web.
+    \item \textbf{Uso Estratégico dos Protocolos:} Recomenda-se manter o HTTPS como interface padrão para consultas pequenas e para a prototipação de experimentos (por exemplo, em Python), e avaliar o gRPC em consultas volumosas e na comunicação interna de alto rendimento entre microsserviços, validando esse ganho com ensaios mais robustos (mais repetições, requisições intercaladas e clientes distintos).
     \item \textbf{Expansão de Dados e Recursos:} Ampliar os conjuntos de dados (novos ativos financeiros e granularidades intradiárias/micro-segundos) e aprimorar continuamente o controle granular de acesso (Supabase).
-    \item \textbf{Evolução com Inteligência Artificial:} Aproveitar serviços associados ao qData para construir servidores de Model Context Protocl, viabilizando que Modelos de Linguagem Grande (LLMs) possam interagir e usar diretamente as ferramentas desenvolvidas.
+    \item \textbf{Qualidade do Processo de Mudança:} Estudar a adoção de análise estática de código no \textit{pipeline} de CI e de um ambiente de \textit{staging} (homologação) para validar as mudanças antes da promoção à produção. Hoje, o controle se limita aos testes unitários e à revisão por pares, em que todo \textit{pull request} é aberto por um membro e concluído por outro, sem que ninguém possa dar \textit{merge} no próprio.\n    \item \textbf{Evolução com Inteligência Artificial:} Aproveitar serviços associados ao qData para construir servidores de Model Context Protocl, viabilizando que Modelos de Linguagem Grande (LLMs) possam interagir e usar diretamente as ferramentas desenvolvidas.
     \item \textbf{Formalização junto à B3 e Segurança de Acesso:} Buscar esclarecimento formal do LTI junto à Procuradoria Federal/NAJ da UFC, B3, e MetaQuotes, assim como  corretoras parceiras, quanto ao enquadramento do uso acadêmico dos dados de mercado distribuídos pela plataforma (ver Seção~\ref{sec:conformidade}).
 \end{itemize}
 
@@ -56,12 +56,13 @@ Nesse sentido, já foi instaurada interlocução formal por meio do envio de con
 
 \subsection{Pilar de Arquitetura e Segurança de Rede}
 % #REVISÃO NECESSÁRIA: Planejamento de confinamento do acesso perimetral com descontinuação de portas públicas e adoção de mesh VPN (Tailscale/WireGuard).
-Em paralelo à validação regulatória, adota-se uma postura preventiva de mitigação de riscos de segurança da informação e governança de dados. Em arquiteturas expostas diretamente à rede mundial de computadores (\textit{Internet}), controles de autenticação feitos no software (aplicação) mantêm uma superfície de ataque sujeita a vulnerabilidades residuais não mapeadas, tentativas de força bruta e potenciais vazamentos de dados de mercado.
+A situação atual, as proteções testadas e os riscos remanescentes estão descritos na Seção~\ref{sec:seguranca}. Em paralelo à validação regulatória, adota-se uma postura preventiva de mitigação de riscos de segurança da informação e governança de dados. Em arquiteturas expostas diretamente à rede mundial de computadores (\textit{Internet}), controles de autenticação feitos no software (aplicação) mantêm uma superfície de ataque sujeita a vulnerabilidades residuais não mapeadas, tentativas de força bruta e potenciais vazamentos de dados de mercado.
 
-Dessa forma, planeja-se realizar o confinamento do acesso perimetral, prevendo a descontinuação de quaisquer \textit{endpoints} ou portas da API abertas à \textit{Internet} pública. A camada de transporte e comunicação entre os módulos coletores, o processador e as aplicações consumidoras está planejada para operar sob uma topologia de rede privada virtual em malha (\textit{mesh VPN}), operacionalizada via \textbf{Tailscale} (baseada no protocolo \textit{WireGuard}). Com essa abordagem planejada:
+Dessa forma, planeja-se realizar o confinamento do acesso perimetral, prevendo a descontinuação de quaisquer \textit{endpoints} ou portas da API abertas à \textit{Internet} pública. A camada de transporte e comunicação entre os módulos coletores, o processador e as aplicações consumidoras está planejada para operar sob uma topologia de rede privada virtual em malha (\textit{mesh VPN}), operacionalizada via \textbf{Tailscale}, com implantação prevista para o início de janeiro de 2027 (ainda não realizada) (baseada no protocolo \textit{WireGuard}). Com essa abordagem planejada:
 \begin{itemize}
     \item O tráfego passará a circular ponta a ponta com criptografia moderna de chave assimétrica;
     \item A comunicação será restrita exclusivamente aos nós computacionais pertencentes à \textit{tailnet} restrita de pesquisa, devidamente auditados e autenticados via controle de acesso baseado em identidade (\textit{Zero Trust});
+    \item Mesmo com a VPN, as conexões continuarão sendo autenticadas por JWT e criptografadas com TLS (ou mecanismos equivalentes), em uma abordagem de defesa em profundidade, de modo que a segurança não dependa de uma única camada;
     \item Garantir-se-á que nenhuma entidade externa à infraestrutura autorizada de pesquisa consiga resolver endereços, estabelecer conexões (\textit{handshakes}) ou interceptar os fluxos de dados consumidos.
 \end{itemize}
 
@@ -85,7 +86,19 @@ Como direcionamento para os trabalhos futuros, propõe-se o planejamento ou adi�
         \item Planejar a adequação das políticas internas da ferramenta conforme as diretrizes formais recebidas (instrução documental de isenção educacional ou planejamento dos trâmites para celebração de Termo de Adesão).
     \end{itemize}
     
-    \item \textbf{Marco 2 — Confinamento de Rede e Implantação da VPN (Adição ao \textit{Backlog}):}
+    \item \textbf{Marco de Conformidade — Mecanismo de Atraso de Dados (Planejado, não implementado):}
+    \begin{itemize}
+        \item A distribuição imediata foi implementada inicialmente por desconhecimento da regra de atraso mínimo de 15 minutos para dados em tempo real.
+        \item Planeja-se implementar um mecanismo de \textit{delay} na camada de distribuição, controlado pela variável de configuração \texttt{DELAY=15} no arquivo \texttt{.env}.
+    \end{itemize}
+
+    \item \textbf{Marco de Estabilidade — \textit{Deploy} Automático e Observabilidade (Planejado, não implementado):}
+    \begin{itemize}
+        \item Implementar \textit{deploy} automático via monitoramento de arquivos (\textit{watch files}), acionado somente quando os \textit{pull requests} passarem nos testes.
+        \item Implantar o Uptime Kuma (ou ferramenta equivalente com consumo inferior a 350~MB de RAM) para monitorar o serviço, emitir alertas e, a partir daí, medir o tempo de disponibilidade e de recuperação a falhas.
+    \end{itemize}
+
+    \item \textbf{Marco 2 — Confinamento de Rede e Implantação da VPN (Previsto para o início de janeiro de 2027):}
     \begin{itemize}
         \item Configurar e homologar a malha privada Tailscale, associando nós de pesquisa autorizados e estabelecendo listas de controle de acesso (ACLs) granulares.
         \item Executar o encerramento dos pontos de terminação pública da API, validando por meio de varreduras perimetrais a inacessibilidade dos serviços fora da rede privada restrita.

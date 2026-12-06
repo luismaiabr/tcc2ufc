@@ -44,13 +44,6 @@ Dispon{\'\i}vel em: \url{https://datatracker.ietf.org/doc/html/rfc7519}. Acesso
 Monografia (Trabalho de Conclusão de Curso) --- Universidade Federal do
   Ceará, Russas, 2026.}
 
-\bibitem[Ramírez 2018]{ramirez2018fastapi}
-\abntrefinfo{Ramírez}{RAMíREZ}{2018}
-{RAMíREZ, S. \textbf{FastAPI framework: high performance, easy to learn, fast
-  to code, ready for production}. 2018.
-Dispon{\'\i}vel em: \url{https://fastapi.tiangolo.com/}. Acesso em: 10 jun.
-  2026.}
-
 \bibitem[{Supabase} 2020]{supabase2020}
 \abntrefinfo{{Supabase}}{{Supabase}}{2020}
 {{Supabase}. \textbf{Supabase: The open source firebase alternative}. 2020.

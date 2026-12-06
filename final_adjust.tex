@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=black]{hyperref}
+
+\setlist{nosep,leftmargin=1.2em,itemsep=1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\pagestyle{empty}
+
+\newcommand{\secao}[1]{\vspace{4pt}\par\textbf{\large #1}\par\vspace{1pt}}
+
+\begin{document}
+
+\begin{center}
+  {\Large\textbf{Relatório de Ajustes do TCC após o \textit{feedback} do orientador}}\par
+  \vspace{4pt}
+  \textbf{Autor:} Luis Antônio Maia Sombra \quad
+  \textbf{Orientador:} Prof. Ms. Pitágoras Graça Martins\par
+  \vspace{2pt}
+  Bacharelado em Engenharia de Software --- UFC, Campus de Russas
+\end{center}
+
+\vspace{2pt}
+Este relatório resume, por tema, as alterações feitas no texto em resposta aos comentários recebidos. O princípio geral foi \textbf{prometer apenas o que foi implementado, medido ou formalmente planejado}, distinguindo sempre o que está ativo do que é futuro.
+
+\secao{1. Conformidade e dados em tempo real (Cap.~1, 3, 6 e Anexo~I)}
+\begin{itemize}
+  \item Passou a constar que a distribuição imediata dos dados foi implementada por desconhecimento da regra de atraso mínimo de 15 minutos para dados em tempo real.
+  \item O mecanismo de atraso (variável \texttt{DELAY=15} no \texttt{.env}) está declarado como \textbf{apenas planejado}, e a plataforma permanece de uso interno e experimental até sua implementação.
+  \item Registrou-se que as respostas da B3, da XP e da MetaQuotes ainda não foram recebidas, e que o enquadramento acadêmico é uma premissa não confirmada. O e-mail do anexo ganhou uma pergunta sobre o atraso.
+\end{itemize}
+
+\secao{2. Alta disponibilidade \textrightarrow{} estabilidade (Cap.~1, 3, 5 e 6)}
+\begin{itemize}
+  \item Os objetivos, a metodologia e a conclusão deixaram de prometer ``alta disponibilidade'' e passaram a tratar de \textbf{estabilidade}, pois o \textit{uptime} e a recuperação a falhas não foram medidos.
+  \item Explicou-se o que existe: testes automatizados (\texttt{pytest}) e integração contínua (GitHub Actions), que reduzem falhas durante \textit{deploys}.
+  \item Ficaram como \textbf{planejados}: \textit{deploy} automático por monitoramento de arquivos (\textit{watch files}), acionado quando os \textit{pull requests} passam nos testes, e observabilidade com o Uptime Kuma (consumo típico abaixo de 350~MB de RAM, a confirmar na implantação).
+\end{itemize}
+
+\secao{3. Avaliação de desempenho: reprodutibilidade e fidelidade dos dados (Cap.~5)}
+\begin{itemize}
+  \item Nova subseção de ambiente e procedimento: equipamento (Core i5-1135G7, 24~GB de RAM, Windows~11), rede residencial de 700~Mbps, servidor em produção, contratos \texttt{WING26}/\texttt{WINJ26}, janelas de cada cenário, funcionamento dos clientes HTTPS, gRPC e gRPC-Web, 5 repetições, 3 chamadas de aquecimento e execução sequencial.
+  \item Explicou-se o que forma cada resultado (5 medições, cada uma uma consulta completa, com paginação no HTTPS) e como se calculam média, mediana, desvio padrão e percentis. Com $n=5$, p95 e p99 coincidem com o máximo e, por isso, não são exibidos. Todos os cenários usam as mesmas métricas.
+  \item As tabelas e figuras foram \textbf{refeitas a partir dos dados brutos} do repositório \texttt{performancegrpcvshttp}, e os Cenários 3b e 3c foram incluídos. Os valores anteriores do Cenário~1 não correspondiam a nenhuma fonte, e os do Cenário~3a vinham de um resumo divergente dos arquivos brutos.
+  \item Declararam-se as limitações: um único cliente e uma única rede, servidor em produção, protocolos executados em blocos (não intercalados), tamanho de resposta do gRPC nativo \emph{estimado} e cliente gRPC-Web que lê a resposta inteira antes de decodificá-la.
+\end{itemize}
+
+\secao{4. Conclusão sobre os protocolos (Cap.~5 e 6)}
+\begin{itemize}
+  \item Uma tabela-síntese mostra o melhor protocolo por medida e cenário. O HTTPS foi melhor em baixo volume e no Cenário~3b, e o gRPC teve ganhos pontuais de latência e vazão, menor \textit{TTFB} e respostas de 2,2 a 3,5 vezes menores em alto volume.
+  \item A conclusão deixou de afirmar que o gRPC ``reduziu à metade'' a latência ou que ``não serve para experimentos''. Passou a dizer que o HTTPS é mais simples para consultas pequenas e que o gRPC pode ser vantajoso em consultas grandes, com ganhos a confirmar em ensaios mais robustos.
+\end{itemize}
+
+\secao{5. Escopo, promessas e terminologia (Cap.~1 e 3)}
+\begin{itemize}
+  \item A pergunta e o objetivo geral agora delimitam os dados (barras OHLCV do Mini-Índice Ibovespa), as consultas (baixo a alto volume, de 31 a 33.291 barras) e os usuários (dois \textit{clients} e dois pesquisadores). Uma subseção lista o que ficou \textbf{fora do trabalho}.
+  \item Removeram-se promessas não entregues: ``consumo de banda'' (substituído por tamanho da resposta), testes de carga com Locust, capacidade de atendimento simultâneo, SLO, \textit{websockets}, volumes de 1~GB, dados ``extremamente atuais'' e ``rede local interna''.
+  \item O cronograma deixou de ser um capítulo separado e foi movido para um \textbf{apêndice} (período ajustado para 02/02/2026 a 11/12/2026), e suas atividades foram alinhadas ao que foi entregue (Cenários 1, 2, 3a, 3b e 3c, e volume de dados recebido no lugar de consumo de banda).
+  \item Definiram-se os termos na primeira ocorrência e fixou-se um nome por conceito: qData (sistema de recepção, armazenamento e distribuição), \textit{feeder}/\textit{mt5bridge} (obtenção de dados), ferramenta de correlações (cálculo sob demanda), LTI, LTI Finanças e ecossistema.
+\end{itemize}
+
+\secao{6. Autoria e papel do ecossistema (Cap.~1 e 3)}
+\begin{itemize}
+  \item Esclareceu-se que o trabalho desenvolve um \textbf{microsserviço contextualizado em um ecossistema} que o autor não criou, e que o ecossistema é descrito apenas como contexto, com foco em comunicabilidade e escalabilidade por interfaces e esquemas de serialização padronizados.
+  \item Uma tabela de autoria separa conceituação e desenvolvimento: qData (autor), \textit{feeder} (concebido pelo autor, desenvolvido por Evamberto), ferramenta de correlações (concebida pelo autor, desenvolvida por Marcos Muniz), \textit{dashboard} (Victor) e tecnologias preexistentes, com as dependências do qData.
+\end{itemize}
+
+\secao{7. Segurança do acesso (Cap.~1, 3, 5 e 6)}
+\begin{itemize}
+  \item Nova subseção separa o que está \textbf{ativo} (TLS atrás do Cloudflare e do Traefik, JWT com expiração, permissões por serviço, senhas em \textit{hash} bcrypt, segredos fora do Git e no Bitwarden), o que foi \textbf{testado} (negação de acesso sem credenciais ou permissão) e o que é \textbf{planejado}.
+  \item Assumiu-se o erro de implementação que gera consultas de autenticação ao banco a cada requisição, com correção planejada por autenticação via processamento lógico (permissões no \textit{token}).
+  \item Listaram-se os riscos que persistem sem a VPN: \textit{endpoints} públicos sem limitação de taxa no código, segredo simétrico único e dependência de terceiros. A VPN (Tailscale) está prevista para o início de janeiro de 2027, mantendo-se JWT e TLS mesmo após sua implantação.
+\end{itemize}
+
+\secao{8. Adoção e impacto (Cap.~5 e 6)}
+\begin{itemize}
+  \item Informou-se o uso real: dois \textit{clients} (correlações e \textit{dashboard}, com seus usuários) e dois pesquisadores que usam a API diretamente (Vitor e Camila Virna).
+  \item Declarou-se que o impacto foi observado de forma qualitativa, sem pesquisa ou medição formal, e a conclusão foi ajustada de acordo.
+\end{itemize}
+
+\secao{Pendências do autor}
+\begin{itemize}
+  \item Completar os sobrenomes de Evamberto e Victor e confirmar o papel de Victor na conceituação do \textit{dashboard}.
+  \item Registrar as especificações do servidor e confirmar a rede usada nos ensaios.
+  \item Recompilar o documento para resolver as referências cruzadas.
+\end{itemize}
+
+\end{document}

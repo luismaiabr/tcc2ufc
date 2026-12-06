@@ -1,32 +1,38 @@
 \chapter{METODOLOGIA}
 
-A metodologia adotada neste trabalho foi estruturada para orientar o desenvolvimento de uma plataforma centralizada de recepção e distribuição de dados financeiros para o Laboratório de Tecnologias Inovadoras (LTI), com ênfase em baixa latência, disponibilidade. O estudo combina investigação bibliográfica, definição de requisitos a partir de um problema real do laboratório, desenvolvimento incremental da solução e proposta de validação por meio de testes funcionais e experimentos quantitativos.
+A metodologia adotada neste trabalho foi estruturada para orientar o desenvolvimento de uma plataforma centralizada de recepção e distribuição de dados financeiros para o Laboratório de Tecnologias Inovadoras (LTI), com ênfase em baixa latência e estabilidade. O estudo combina investigação bibliográfica, definição de requisitos a partir de um problema real do laboratório, desenvolvimento incremental da solução e validação por meio de testes automatizados e de ensaios quantitativos de desempenho dos protocolos de comunicação.
 
 \section{Visão geral da metodologia}
 
-O ponto de partida desta pesquisa é a necessidade de responder à questão proposta anteriormente: como fornecer, de forma centralizada, sem dependências do MT5 e com baixa latência, dados em tempo real e históricos do ativo Mini-Índice Ibovespa para os pesquisadores do LTI ? A partir desse problema, a metodologia foi organizada como um processo prático e iterativo, no qual a arquitetura da solução e dos experimentos, as implementações técnicas e os testes de validação evoluem em conjunto.
+O ponto de partida desta pesquisa é a necessidade de responder à questão proposta anteriormente: como fornecer, de forma centralizada, sem dependências do MT5 e com baixa latência, dados em tempo real do ativo Mini-Índice Ibovespa para os pesquisadores do LTI ? A partir desse problema, a metodologia foi organizada como um processo prático e incremental, no qual os requisitos do produto, a arquitetura da solução e as e a implementação técnica evoluem em conjunto.
 
 Em vez de assumir um planejamento rígido e integral desde o início, como por exemplo um planejamento do tipo cascata, a proposta admite a incorporação gradual de requisitos e ajustes técnicos decorrentes das demandas advindas dos consumidores e das necessidades técnicas supervenientes. Tal dinamicidade exige, notavelmente, que haja um grau adequado de padronização de interfaces \textit{back-end} e camadas-\textit{controller} de dados no que diz respeito à API da plataforma.
 
-Para além de questões de integração, esse \textit{framework} é adequado porque muitos requisitos funcionais advêm de demandas de usuários reais do laboratório. Tais demandas, frequentemente, não são de conhecimento dos engenheiros. Em outras palavras, não se dispõe de pleno conhecimento do domínio técnico ou funcional. Neste estudo, tal domínio consiste principalmente de estatística avançada, redes neurais e processos estocásticos. Assim, a metodologia visa um gerenciamento de projeto flexível o suficiente para acomodar diferentes necessidades, mas também suficientemente determinística para garantir a operabilidade contínua do ecossistema de serviços (\textit{feeder}, qData, \textit{dashboard}, etc).
+Para além de questões de integração, esse \textit{framework} é adequado porque muitos requisitos funcionais advêm de demandas de usuários reais do laboratório que emergem com o tempo. Tais demandas, frequentemente, não são de conhecimento dos engenheiros. Em outras palavras, não se dispõe de pleno conhecimento \textit{a priori} do universo do problema. Neste estudo, os usuários do qData realizam principalmente pesquisas com estatística avançada, redes neurais e processos estocásticos. Assim, o produto deve ser flexível o suficiente para acomodar diferentes necessidades, e robusto o suficiente para garantir a imutabilidade das interfaces e a operabilidade contínua do ecossistema de serviços (\textit{feeder}, qData, \textit{dashboard}, etc). Por exemplo, se surge a necessidade de fazer ajustes matemáticos nos dados, tal como o ajuste da escala utilizada em cada período cronológico, surgem perguntas como as seguintes:
+\begin{itemize}
+    \item As transformações matemáticas nos dados OCHLV impactam o funcionamento lógico dos serviços do ecossistema?
+    \item Onde devo fazer a transormação: no \textit{feeder}, no qData ou no \textit{dashboard}?
+    \item Devo oferecer novos endpoints de dados, ou adicionar um parâmetro de escala aos endpoints já existentes?
+\end{itemize}
 
+Assim, perguntas devem ser respondidas a partir da discussão com os membros do projeto qData e com os membros do projeto do \textit{feeder} (\textit{mt5bridge})
 \section{Questões de pesquisa}
 
 Com base na pergunta principal do trabalho, foram definidas as seguintes questões de pesquisa, mais aderentes ao contexto do LTI:
 \begin{enumerate}
     \item Como estruturar uma infraestrutura única e interna de dados financeiros a qual centralize e abstraia as integrações de aquisição de dados (MT5, Polygon, etc)?
-    \item Quais componentes arquiteturais, protocolos de rede e \textit{frameworks} de alto desempenho são necessários para disponibilizar dados históricos e em tempo real com baixa latência e alta disponibilidade? (Exemplos: gRPC, gRPC-Web, TimescaleDB, \textit{websockets}, etc)
-    \item Como garantir a consistência e a atualização contínua dos dados ingeridos pela interface REST? (Exemplo: monitoração na interface REST com \textit{webhooks}, canais de comunicação ininterruptos)
-    \item Quais testes e métricas quantitativas permitem verificar se a plataforma atende aos requisitos de desempenho e disponibilidades? (Exemplos: vazão, disponibilidade, latência média por megabyte)
+    \item Quais componentes arquiteturais, protocolos de rede e \textit{frameworks} de alto desempenho são necessários para disponibilizar dados históricos e em tempo real com baixa latência e estabilidade? (Exemplos: gRPC, gRPC-Web, HTTPS, TimescaleDB, etc)
+    \item Como garantir a consistência e a atualização contínua dos dados ingeridos pela interface REST? (Exemplo: utilizar um  \textit{feeder} orientado a eventos que envia os dados tão logo eles fiquem disponíveis no Metatrader)
+    \item Quais testes e métricas quantitativas permitem verificar se a plataforma atende aos requisitos de desempenho e estabilidade? (Exemplos: latência, vazão e volume de dados recebido por consulta)
 \end{enumerate}
 
-Vale ressaltar que a plataforma não elimina completamente a dependência de fontes externas, mas sim abstrai o processo de obtenção dos dados, deixando as reais dependências a cargo exclusivo da própria API (qData) e do módulo \textit{feeder} (como o mt5bridge). O objetivo é facilitar o trabalho dos pesquisadores ao remover o \textit{overhead} de implementação de tecnologias como o MetaTrader 5 (MT5). Essa abstração ocorre não apenas por conveniência de desenvolvimento, mas para garantir que as aplicações analíticas rodem em modo \textit{headless} em servidores baseados em Linux. Isso viabiliza estudos que dependem de operação contínua: mesmo quando o pesquisador encerra sua sessão ou fecha o computador pessoal, a aplicação objeto de sua pesquisa continua executando de maneira autônoma e recebendo dados. Sendo o qData projetado para uso estritamente interno do LTI, o seu consumo é feito exclusivamente por pesquisadores que necessariamente devem requerer credenciais junto à administração do projeto.
+Vale ressaltar que a plataforma não elimina completamente a dependência de fontes externas, mas sim abstrai o processo de obtenção dos dados, deixando as reais dependências a cargo exclusivo da própria API (qData) e do módulo \textit{feeder} (\textit{mt5bridge}). O objetivo é facilitar o trabalho dos pesquisadores ao remover o \textit{overhead} de implementação de tecnologias como o MetaTrader 5 (MT5). Essa abstração ocorre não apenas por agilidade de desenvolvimento, mas também para garantir que as aplicações analíticas rodem em modo \textit{headless} em servidores baseados em Linux. Isso viabiliza estudos que dependem de operação contínua: mesmo quando o pesquisador encerra sua sessão ou fecha o computador pessoal, a aplicação objeto de sua pesquisa continua executando de maneira autônoma e recebendo dados. Sendo o qData projetado para uso estritamente interno do LTI, o seu consumo é feito exclusivamente por pesquisadores que necessariamente devem requerer credenciais junto à administração do projeto.
 
 Essas questões guiarão tanto o projeto quanto a implementação da avaliação da solução. A resposta a cada uma delas depende da combinação entre escolha tecnológica, desenho da arquitetura e validação experimental.
 
 \section{Fontes de conhecimento e delimitação do estudo}
 
-Não fazem parte do escopo a execução automática de ordens, a gestão de risco de estratégias de \textit{trading} e o desenvolvimento de ferramentas analíticas finais dos usuários. Nesse contexto, desenvolve-se uma solução de Market Data, isto é, provimento de dados de mercado em alta vazão para recuperação de dados persistidos no banco de dados – inclusive em volumes expressivos (por exemplo, 1 GB de dados) –. Por outro lado, está fora do escopo deste projeto prover dados com latência ultra-baixa (por exemplo, disponibilizados no \textit{broker} em escala de microssegundos) voltados para execução de ordens de \textit{trading} (Order Routing). Convém reiterar: provê-se alta vazão e dados suficientemente recentes para Market Data, mas não direcionados a Order Routing. A construção de um eventual microsserviço de Order Routing para esse ecossistema consiste em uma extensão viável sob a ótica de engenharia de software, contudo tal escopo não é abordado neste trabalho.
+Não fazem parte do escopo a execução automática de ordens, a gestão de risco de estratégias de \textit{trading} e o desenvolvimento de ferramentas analíticas finais dos usuários. Nesse contexto, desenvolve-se uma solução de Market Data, isto é, provimento de dados de mercado em alta vazão para recuperação de dados persistidos no banco de dados. Por hora, não faz parte do escopo deste projeto prover dados com latência ultra-baixa, pois isso iria requerer no qData uma arquitetura orientada a eventos. Nesse sentido, o presente trabalho ainda não é o ideal para prover da dodos para execução de ordens de \textit{trading} em baixíssima latência (Order Routing). Convém reiterar: provê-se alta vazão e dados suficientemente recentes para Market Data, mas não direcionados a Order Routing. A construção de um eventual microsserviço de Order Routing para esse ecossistema consiste em uma extensão viável sob a ótica de engenharia de software, contudo tal escopo não é abordado neste trabalho.
 
 \section{Desenvolvimento incremental da solução}
 
@@ -71,7 +77,7 @@ message OHLCBar {
 }
 \end{lstlisting}
 
-A solução é implementada em módulos, de modo que cada parte possa ser testada isoladamente antes da integração completa. A arquitetura é orientada à separação de responsabilidades, para que a evolução de um componente não comprometa os demais, e nesse sentido faz uso amplo de \textit{containers} Docker. Desta forma, estruturam-se três microsserviços: o \textit{feeder}, responsável pela ingestão de dados; o qData, responsável pela persistência e consulta dos dados; e o \textit{dashboard}, que não constitui o foco principal deste trabalho por não pertencer ao seu escopo de propriedade de produto (`\textit{product ownership}'), atuando essencialmente como fonte de demandas e de requisitos.
+A solução é implementada em módulos, de modo que cada parte possa ser testada isoladamente antes da integração completa. A arquitetura é orientada à separação de responsabilidades, para que a evolução de um componente não comprometa os demais, e nesse sentido faz uso amplo de \textit{containers} Docker. Desta forma, estruturam-se três microsserviços: o \textit{feeder}, responsável pela ingestão de dados; o qData, responsável pela persistência e consulta dos dados; e o \textit{dashboard}, que não constitui o foco principal deste trabalho por não pertencer ao seu escopo de propriedade de produto (`\textit{product ownership}'), atuando essencialmente como fonte de demandas e de requisitos. O \textit{feeder} (\textit{mt5bridge}) foi desenvolvido por outro discente, e o \textit{dashboard} é mantido fora do escopo deste trabalho; ambos são descritos apenas para contextualizar o uso do qData em um cenário mais amplo, e não como partes da solução avaliada. Por isso, o qData é projetado com foco na compatibilidade inter-serviço, por meio de interfaces padronizadas e de esquemas de serialização persistentes (contrato \textit{Protocol Buffers} e API versionada), que permitem a evolução independente de cada serviço.
 
 Uma regra de \textit{design} importante a ser integrada à arquitetura do presente ecossistema – o ecossistema em que o qData está inserido – é o princípio da independência de dados, descrito por Chris Richardson \cite{newman2015building}. Essa abordagem sugere que sistemas de banco de dados concentrados em um único nó com a finalidade de servir módulos cujos propósitos são distintos gerariam problemas de acoplamento complicados e, sobretudo, desnecessários. Ele discorre:
 
@@ -79,11 +85,12 @@ Uma regra de \textit{design} importante a ser integrada à arquitetura do presen
 Uma característica chave da arquitetura de microsserviços é que os serviços são fracamente acoplados e se comunicam apenas via APIs [...] Em tempo de desenvolvimento, os desenvolvedores podem alterar o esquema de um serviço sem precisarem coordenar com desenvolvedores que trabalham em outros serviços. Em tempo de execução, os serviços são isolados uns dos outros — por exemplo, um serviço nunca será bloqueado porque outro serviço detém um bloqueio no banco de dados.
 \end{citacao}
 
-Em termos práticos, isso implica, por exemplo, a utilização de um banco de dados no serviço qData (PostgreSQL) e um outro banco de dados próprio no serviço de cálculos (SQLite). Embora seja possível conceber o armazenamento no qData de dados numéricos provenientes de cálculos estatísticos – com base na ideia de um ``centro de dados'' –, o princípio em discussão recomenda um banco de dados próprio para cada serviço, preferencialmente rodando em contêineres. Nesse sentido, argumenta-se que um nó é uma API associada a um sistema de banco de dados independente.
+\newpage
+Em termos práticos, isso implica, por exemplo, possibilidades tais como a utilização de um banco de dados no serviço qData (PostgreSQL) e um outro banco de dados próprio no serviço de cálculos (SQLite). Seguindo essa diretriz, seria possível conceber o armazenamento, no qData, de dados numéricos agregados, provenientes de cálculos matemáticos, em consonância da ideia de um ``centro de dados''. Entretanto, o princípio de microsserviços em discussão recomenda um banco de dados próprio para cada serviço, preferencialmente rodando em contêineres. Nesse sentido, quanto à disciplina científica ``Engenharia de Software'', o presente trabalho realiza o seguinte adendo ao conceito de microsserviço:
 
-\section{Governança}
-
-A governança da arquitetura de microsserviços é fundamental para garantir a manutenibilidade, a segurança e a evolução padronizada do sistema. Esta seção descreve as principais diretrizes e políticas adotadas no contexto deste trabalho.
+\begin{framed}
+\noindent Um microsserviço é uma API associada a um sistema de banco de dados independente.
+\end{framed}
 
 \subsection{Versionamento de API}
 
@@ -91,7 +98,9 @@ Para garantir a retrocompatibilidade e permitir a evolução contínua dos servi
 
 \subsection{Políticas de Acesso por Perfil}
 
-O controle de acesso é gerenciado com base em perfis e papéis (\textit{Role-Based Access Control} - RBAC). A autenticação e a autorização são tratadas de forma centralizada (geralmente por meio de um API Gateway ou serviço de identidade dedicado), e as requisições repassadas aos microsserviços carregam as informações de acesso através de \textit{tokens} seguros, como JWT (\textit{JSON Web Tokens}). Os perfis determinam o nível de permissão (como leitura, escrita ou administração) de cada usuário, garantindo que as políticas de menor privilégio sejam aplicadas nas operações.
+O controle de acesso é gerenciado em um banco de dados em nuvem (Supabase) utilizando o conceito de (\textit{permission definitions table} - Tabela de Definição de Premissões). Uma tabela com definições de permissões é utilizada, e cada linha possui uma \textit{permission\_def}. Em uma segunda tabela, \textit{user\_permissions}, atribuimos aos usuários do sistema determinada permissão que foi definida na tabela \textit{permission\_def}. Por fim, o sistema verifica no banco de dados se o usuário tem permissão para realizar a operação solicitada. Dito isto, constata-se que há um problema no atual sistema: cada requisição gera uma consulta ao banco de dados. Como correção planejada (ainda não implementada), as informações de \textit{user\_permissions} de cada usuário serão codificadas dentro do token de acesso que ele recebe ao se autenticar, de modo que a verificação passe a ser feita apenas por processamento lógico.
+
+Tal token é orindo de um um endpoint de autenticação. Sempre que uma requisição é feita à API,  o token é enviado em anexo, no cabeçalho, e a API verifica a identidade através de processamento lógico, feito na CPU do computador. Utilizamos o token JWT (\textit{JSON Web Tokens}) para realizar a autenticação. A princípio, a verificação de controle de permissão seria lógica, isto é, comparação do token contra o código do sistema, todo este processo ocorrendo na CPU. Entretanto, como verificado anteriormente, houve um erro de implementação do autor, o qual faz com que o sistema atual ainda gere consultas de autenticação ao banco de dados a cada requisição (ver Seção~\ref{sec:seguranca}).
 
 \subsection{Ownership dos Microsserviços}
 
@@ -99,17 +108,21 @@ Para garantir a responsabilidade e facilitar a escalabilidade organizacional, ad
 
 \subsection{Gestão de Mudança}
 
-O processo de gestão de mudança estabelece que novas implementações, refatorações e correções sejam integradas de maneira segura e controlada. O fluxo de desenvolvimento apoia-se em práticas de Integração e Entrega Contínuas (CI/CD). Toda modificação no código passa por validações automáticas que incluem testes de unidade, testes de integração e análise estática de código. Além disso, mudanças arquiteturais e atualizações em contratos de API exigem revisão por pares (\textit{code review}) obrigatória antes da integração na ramificação principal (\textit{main branch}) e posterior promoção aos ambientes de homologação e produção.
+O processo de gestão de mudança estabelece que novas implementações, refatorações e correções sejam integradas de maneira segura e controlada. O fluxo de desenvolvimento apoia-se em práticas de Integração e Entrega Contínuas (CI/CD). Toda modificação no código passa por validações automáticas, atualmente restritas aos testes unitários executados no GitHub Actions. Além disso, todo \textit{pull request} é aberto por um membro da equipe e concluído por outro, e nenhum membro pode realizar o \textit{merge} do próprio \textit{pull request}, de modo que toda integração na ramificação principal (\textit{main branch}) passa por revisão por pares (\textit{code review}). A análise estática de código e um ambiente de \textit{staging} (homologação) antes da promoção à produção ainda não existem e são alvo de um estudo futuro (Seção~\ref{sec:trabalhos_futuros}).
 
 \section{Técnicas e testes aplicados}
 
-Para responder às questões de pesquisa, a metodologia combina técnicas de engenharia de software e validação experimental. Os testes funcionais verificam se os componentes executam corretamente as tarefas esperadas, como autenticação, ingestão, armazenamento e consulta. Os testes de integração avaliam a comunicação entre serviços e o comportamento da plataforma como um todo. Já os testes de desempenho medem latência, tempo de resposta, vazão e estabilidade sob carga, permitindo verificar se a centralização dos dados efetivamente reduz o esforço individual dos pesquisadores sem comprometer a experiência de uso.
+Para responder às questões de pesquisa, a metodologia combina técnicas de engenharia de software e validação experimental. Os testes automatizados (\texttt{pytest}), executados em integração contínua, verificam o comportamento lógico dos componentes. Já os ensaios de desempenho, descritos na Seção~\ref{sec:ambiente_experimento}, medem latência, tempo até o primeiro byte, vazão e volume de dados recebido por consulta; não foram realizados testes de carga com múltiplos clientes simultâneos nem medição de disponibilidade.
 
-Além disso, o \textit{blueprint} deste projeto propõe testes automatizados na etapa de integração contínua (combinação de \textit{workflow} do GitHub com \textit{scripts} \textit{shellscript}) visando manter a consistência do sistema durante sua evolução. **Importante:** esses testes são apenas propostas e **não foram implementados** no presente trabalho. Eles têm o objetivo específico de garantir a robustez da construção e do desenvolvimento, mas sua execução permanece como futuro trabalho.
+Neste contexto, o \textit{blueprint} deste projeto propõe testes automatizados na etapa de integração contínua (combinação de \textit{workflow} do GitHub com \textit{scripts} \textit{shellscript}) visando manter a consistência do sistema durante sua evolução. Eles têm o objetivo específico de garantir a robustez da construção e do desenvolvimento. Neste sentido, como adendo, propõe-se a seguinte afirmação sobre Engenharia de Software:
+
+\begin{framed}
+\noindent Testes automatizados são direcionadores e reorientadores do funcionamento lógico de um sistema
+\end{framed}
 
 \section{Métricas de avaliação}
 
-No eixo de desempenho, medem-se latência média, variabilidade da latência, tempo de resposta, vazão e capacidade de atendimento simultâneo. No eixo de confiabilidade, analisam-se a disponibilidade dos serviços e a estabilidade da ingestão, além da realização de testes de carga com o \textit{framework} Locust.
+No eixo de desempenho, medem-se a latência (média, mediana, mínima, máxima e desvio padrão), o tempo até o primeiro byte (TTFB), a vazão e o volume de dados recebido por consulta (tamanho da resposta, usado como indicador do consumo de banda; no gRPC nativo, estimado), além da taxa de erro. Não foram realizados testes de carga com múltiplos clientes simultâneos, e a disponibilidade (\textit{uptime}) e a recuperação a falhas não foram medidas; a estabilidade foi tratada por meio de testes automatizados e integração contínua que evitam falhas durante \textit{deploys}, e o \textit{deploy} automático e a observabilidade são planejados (ver Seção~\ref{sec:alta_disponibilidade}).
 
 \section{Procedimento experimental}
 
@@ -118,7 +131,6 @@ O procedimento experimental é composto pelas seguintes etapas:
     \item levantamento da necessidade do laboratório e definição das questões de pesquisa;
     \item implementação incremental dos serviços de ingestão, persistência, autenticação e distribuição;
     \item elaboração e execução de testes funcionais por meio de \textit{scripts} de Python com GitHub Actions e \textit{shellscript}
-    \item elaboração de testes de integração também via \textit{scripts} de Python com GitHub Actions e \textit{shellscript}
     \item coleta e análise dos resultados obtidos, com comparação entre o comportamento esperado e o comportamento observado, e posterior exibição e discussão dos resultados
 \end{enumerate}
 
@@ -137,9 +149,9 @@ A avaliação de sistemas computacionais aplicados está sujeita a limitações 
 
 \subsection{Validade Interna}
 
-Entre as principais ameaças aos objetivos de nível de qualidade de serviço (\textit{Service Level Objective} -- SLO) e às medições de desempenho, destacam-se a dependência de serviços externos para obtenção dos dados (como o MetaTrader 5 e suas conexões com corretoras) e as disparidades entre o ambiente de desenvolvimento e o ambiente de produção. 
+Entre as principais ameaças às medições de desempenho, destacam-se a dependência de serviços externos para obtenção dos dados (como o MetaTrader 5 e suas conexões com corretoras) e as disparidades entre o ambiente de desenvolvimento e o ambiente de produção. 
 
-Para mitigar tais fatores, os experimentos quantitativos iniciais foram desenhados com o objetivo de proporcionar reprodutibilidade: emprego de técnicas de aquecimento (\textit{warmup}) de conexões para neutralizar o impacto de \textit{handshakes} TCP/TLS e resolução de DNS, intercalação sistemática de requisições entre os protocolos avaliados e execução em instâncias dedicadas de teste com cargas controladas.
+Para mitigar tais fatores, os experimentos quantitativos iniciais foram desenhados com o objetivo de proporcionar reprodutibilidade: emprego de aquecimento (\textit{warmup}) de conexões para reduzir o impacto de \textit{handshakes} TCP/TLS e resolução de DNS, execução sequencial das requisições e repetição de cada combinação de cenário e protocolo cinco vezes, a partir de um único cliente contra o servidor em produção.
 
 \subsection{Validade Externa e Generalização}
 
@@ -169,7 +181,7 @@ Diante disso, formalizou-se o envio de consulta aos setores competentes da corre
     \item A regularidade da extração programática e custódia local de cotações perante as licenças de uso das ferramentas;
     \item A eventual necessidade de celebração de Termo de Adesão e Licenciamento institucional formal.
 \end{enumerate}
-Como diretriz de governança, o projeto estabelece que a ampliação do escopo operacional da ferramenta e a admissão de novos usuários permanecem expressamente condicionadas aos direcionamentos oficiais emitidos pelas referidas entidades.
+Ressalva-se que as respostas dessas entidades ainda não foram recebidas, de modo que o enquadramento do uso como acadêmico e interno permanece uma premissa do projeto, ainda não confirmada formalmente. Como diretriz de governança, o projeto estabelece que a ampliação do escopo operacional da ferramenta e a admissão de novos usuários permanecem expressamente condicionadas aos direcionamentos oficiais emitidos pelas referidas entidades.
 
 \subsection{Planejamento de restrição de dados com atraso (\textit{delayed market data})}
 
@@ -177,7 +189,9 @@ No âmbito das práticas globais de mercado e das diretrizes da B3, há uma dist
 
 Para a maioria das pesquisas quantitativas desenvolvidas no ambiente universitário --- tais como simulações retrospectivas (\textit{backtesting}), calibração de modelos econométricos e treinamento de algoritmos de aprendizado de máquina --- a exigência de dados estritamente em tempo real inexiste.
 
-Ressalta-se que, no escopo restrito de desenvolvimento deste Trabalho de Conclusão de Curso, a barreira de atraso não foi codificada no protótipo experimental, uma vez que o objetivo primário da pesquisa concentrou-se na aferição de desempenho, vazão e latência mínima da infraestrutura sob regime de alta frequência. Contudo, como requisito não funcional de governança e segurança jurídica, planejou-se formalmente no \textit{backlog} arquitetural da plataforma a introdução de um módulo de defasagem temporal controlada (mínimo de 15 minutos) antes de qualquer eventual disponibilização externa da API aos demais integrantes do corpo acadêmico.
+Ressalta-se que a distribuição imediata dos dados aos pesquisadores foi adotada na implementação inicial da plataforma por desconhecimento, à época do desenvolvimento, da regra segundo a qual a disponibilização de dados em tempo real a terceiros exige um atraso mínimo de 15 minutos. Dessa forma, o atraso regulamentar \textbf{não está implementado} no protótipo atual: os dados são servidos aos usuários cadastrados assim que são ingeridos. Esse comportamento deve ser entendido como uma limitação conhecida do trabalho, e não como uma conformidade alcançada.
+
+Como medida corretiva, \textbf{planeja-se} (isto é, trata-se de trabalho futuro, ainda não executado) a implementação de um mecanismo de atraso (\textit{delay}) na camada de distribuição, parametrizado por uma variável de configuração \texttt{DELAY=15} (em minutos) no arquivo \texttt{.env} do serviço. Com ela, apenas dados com defasagem igual ou superior ao valor configurado seriam retornados pelas interfaces gRPC, gRPC-Web e HTTPS, de modo que o valor possa ser ajustado conforme o parecer das entidades consultadas. Até que esse mecanismo seja implementado e o esclarecimento formal seja obtido, a plataforma permanece restrita ao uso interno e experimental do LTI.
 
 \begin{figure}[!htb]
     \centering
@@ -209,4 +223,4 @@ Por fim, reitera-se que a ferramenta qData não realiza execução de ordens, re
 % REVISÃO NECESSÁRIA
 \section{Síntese}
 
-Concluindo, a metodologia combina fundamentação teórica, desenvolvimento incremental e validação experimental para construir uma solução centralizada de dados financeiros voltada ao LTI. O foco do trabalho está em demonstrar que é possível oferecer acesso compartilhado a dados históricos da categoria \textit{Market Data} em tempo real com baixa latência, mantendo consistência, disponibilidade e reduzindo o esforço individual de integração por parte dos pesquisadores. Por fim, a metodologia visa aplicar os conhecimentos da grade curricular do Bacharelado em Engenharia de Software oferecido pelo Campus de Russas da Universidade Federal do Ceará, uma oportunidade de aplicação de técnicas de engenharia topo de linha. Definitivamente, esta metodologia é uma tentativa de orientar a construção de uma solução robusta e "headless" para provimento de dados e viabilização de experimentos. Mais do que isso, é um passo inicial para iniciativas e operações mais eficazes na engenharia de software aplicada às finanças quantitativas.
+Concluindo, a metodologia combina fundamentação teórica, desenvolvimento incremental e validação experimental para construir uma solução centralizada de dados financeiros voltada ao LTI. O foco do trabalho está em demonstrar que é possível oferecer acesso compartilhado a dados históricos da categoria \textit{Market Data} em tempo real com baixa latência, buscando estabilidade e reduzindo o esforço individual de integração por parte dos pesquisadores. Por fim, a metodologia visa aplicar os conhecimentos da grade curricular do Bacharelado em Engenharia de Software oferecido pelo Campus de Russas da Universidade Federal do Ceará, uma oportunidade de aplicação de técnicas de engenharia topo de linha. Definitivamente, esta metodologia é uma tentativa de orientar a construção de uma solução robusta e "headless" para provimento de dados e viabilização de experimentos. Mais do que isso, é um passo inicial para iniciativas e operações mais eficazes na engenharia de software aplicada às finanças quantitativas.

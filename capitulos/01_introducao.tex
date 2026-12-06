@@ -2,9 +2,9 @@
 
 O crescimento das pesquisas em finanças quantitativas nas universidades brasileiras tem evidenciado a necessidade de infraestruturas de dados robustas e de alto desempenho. No âmbito do projeto \textbf{Análise de Séries Financeiras}, vinculado ao Laboratório de Tecnologias Inovadoras (LTI) da Universidade Federal do Ceará (UFC), \textit{campus} de Russas, pesquisadores e estudantes necessitam de acesso contínuo e confiável a séries temporais de ativos financeiros — cotações históricas e em tempo real de ações, câmbio e outros instrumentos — para viabilizar pesquisas de modelos quantitativos. Além disso, a obtenção de dados de maneira \textit{headless} (sem interface gráfica interativa) torna-se uma exigência em projetos com uma quantidade significativa de membros.
 
-A ausência de uma infraestrutura centralizada impõe custos operacionais substanciais. Individualmente, cada pesquisador precisaria implementar conexões com provedores de dados externos (\textit{web-sockets}, dependências de bibliotecas, etc.), gerenciar credenciais de corretoras, lidar com falhas de conectividade e manter códigos de coleta que fogem do escopo de sua especialidade científica. Em face dessa problemática, estabelece-se a seguinte questão norteadora para o presente trabalho: \textit{Como fornecer serviços de dados de séries temporais para o LTI de forma centralizada, garantindo alto desempenho, consistência dos dados, alta disponibilidade do serviço e controle de acesso seguro, sem que cada pesquisador precise implementar suas próprias integrações?} Traça-se essa pergunta-problema visando como resposta uma solução-produto de potencial econômico real, isto é, com valor percebido por pessoas interessadas (\textit{stakeholders}) na área quantitativa do mercado financeiro.
+A ausência de uma infraestrutura centralizada impõe custos operacionais substanciais. Individualmente, cada pesquisador precisaria implementar conexões com provedores de dados externos (\textit{web-sockets}, dependências de bibliotecas, etc.), gerenciar credenciais de corretoras, lidar com falhas de conectividade e manter códigos de coleta que fogem do escopo de sua especialidade científica. Em face dessa problemática, estabelece-se a seguinte questão norteadora para o presente trabalho: \textit{Como fornecer, de forma centralizada, dados históricos de barras OHLCV (\textit{Open, High, Low, Close, Volume}) do contrato futuro de Mini-Índice Ibovespa para as aplicações e os pesquisadores do LTI, em consultas de baixo a alto volume de dados, com desempenho adequado, estabilidade inicial e controle de acesso, sem que cada pesquisador precise implementar suas próprias integrações?} Traça-se essa pergunta-problema visando como resposta uma solução-produto de potencial econômico real, isto é, com valor percebido por pessoas interessadas (\textit{stakeholders}) na área quantitativa do mercado financeiro.
 
-Para solucionar essa questão, surgiu a necessidade de desenvolver uma plataforma que atendesse às demandas de discentes e docentes quanto ao acesso a dados históricos e em tempo real. Essas demandas estruturam-se em requisitos funcionais (obtenção de cotações, volume transacionado, ordens agendadas) e não funcionais (alto desempenho, consistência dos dados mantida sob alta taxa de ingestão, mecanismos iniciais de disponibilidade do serviço e controle de acesso granular). A partir dessa perspectiva, iniciou-se a concepção de um núcleo \textit{headless} e centralizado de dados financeiros.
+Para solucionar essa questão, surgiu a necessidade de desenvolver uma plataforma que atendesse às demandas de discentes e docentes quanto ao acesso a dados históricos e em tempo real. Essas demandas estruturam-se em requisitos funcionais (obtenção de cotações, volume transacionado, ordens agendadas) e não funcionais (alto desempenho, consistência dos dados mantida sob alta taxa de ingestão, mecanismos iniciais de estabilidade do serviço e controle de acesso granular). A partir dessa perspectiva, iniciou-se a concepção de um núcleo \textit{headless} e centralizado de dados financeiros.
 
 Diante disso, delineou-se um "ponto de partida" que consistia, inicialmente, em uma simples API de séries temporais, mas que evoluiu, a nível de produto, para um ecossistema de serviços de dados financeiros. A afirmação desta evolução para um "ecossistema" justifica-se pelo fato de que a solução proposta iniciou-se como (1) um projeto técnico restrito a um núcleo de obtenção e distribuição de dados (Nucleo de dados), expandiu-se para (2) um escopo de serviço de software completo que interage com clientes e outros serviços (coordenação com serviços-chave), coordenação técnico (Ecossistema e interfaces),e por fim os aspectos de (3) gestão do projeto enquanto ecossistema (Gerenciamento do projeto).
 
@@ -16,7 +16,7 @@ Diante disso, delineou-se um "ponto de partida" que consistia, inicialmente, em 
 \end{figure}
 
 
-Para concretizar essa visão, concebeu-se um núcleo de armazenamento e distribuição baseada em \textit{containers} Docker. O núcleo de aquisição de dados, implementado de forma independente pelo discente Evamberto Oliveira, executa o \textit{MetaTrader 5} integrado a provedores externos, como as corretoras Rico, XP e Inter. Esse serviço de aquisição, denominado \textit{mt5bridge}, envia os dados dos ativos para um canal de recebimento de dados do qData, que então os persiste no banco de dados. Toda a ingestão ocorre via Representational State Transfer (REST)/HTTPS, justificável pelo fluxo relativamente baixo de entrada de dados, o que evidencia a coordenação necessária entre o mt5BRIDGE e o qData.
+Para concretizar essa visão, concebeu-se o \textbf{qData}, sistema de recepção, armazenamento e distribuição de dados, baseado em \textit{containers} Docker. O software de obtenção de dados, denominado \textbf{\textit{feeder}} (ou \textit{mt5bridge}), implementado de forma independente pelo discente Evamberto Oliveira, executa o \textit{MetaTrader 5} integrado a provedores externos, como as corretoras Rico, XP e Inter. O \textit{feeder} envia os dados dos ativos para um canal de recebimento de dados do qData, que então os persiste no banco de dados. Toda a ingestão ocorre via Representational State Transfer (REST)/HTTPS, justificável pelo fluxo relativamente baixo de entrada de dados, o que evidencia a coordenação necessária entre o \textit{feeder} e o qData.
 
 \begin{figure}[!htb]
     \centering
@@ -31,9 +31,9 @@ No que tange à distribuição técnica dos dados, o protocolo \textit{gRPC Remo
 
 
 
-À medida que a ferramenta avançou em produção, membros do projeto passaram a utilizá-la como base para construir serviços quantitativos auxiliares, tais como cálculos de correlações com \textit{bootstrapping}, experimentos em Python de trabalhos teóricos conduzidos no projeto, e rotinas de identificação de anomalias. Esse cenário reforça o desenho de um ecossistema coeso de serviços e análises de apoio.
+À medida que a ferramenta avançou em produção, membros do projeto passaram a utilizá-la como base para construir serviços quantitativos auxiliares, tais como a ferramenta de correlações (\textit{bootstrap correlations}, software de cálculo de correlações sob demanda), experimentos em Python de trabalhos teóricos conduzidos no projeto, e rotinas de identificação de anomalias. Esse cenário reforça o desenho de um ecossistema coeso de serviços e análises de apoio.
 
-Por fim, cabe ressaltar que a plataforma qData é uma ferramenta de uso estritamente interno ao Laboratório de Tecnologias Inovadoras (LTI). Ela não configura um serviço comercial de distribuição de dados de mercado para terceiros externos. Assim, estabelece-se uma rigorosa política de não revenda, não sublicenciamento e não disponibilização pública dos dados obtidos. Assim, é necessária a realização de um estudo sobre o uso da fonte de dados (XP Invesimtimentos) pelo LTI (ou LTI Finanças) enquanto entidade jurídica singular. Esse requisito de compliance reflete-se no gerenciamento granular de permissões de acesso, que foi configurada de maneira detalhada em um banco de gerenciamento de acessos feitos no Supabase. A implantação de contêineres individuais para aquisição de dados será, futuramente, discutida com o responsável pelo mt5bridge. Mais tarde, veremos que em trabalhos futuros a utilização de uma Rede Virtual Privada deverá substituir a abordagem de acesso via Internet.
+Por fim, cabe ressaltar que a plataforma qData é uma ferramenta de uso estritamente interno ao Laboratório de Tecnologias Inovadoras (LTI). Ela não configura um serviço comercial de distribuição de dados de mercado para terceiros externos. Assim, estabelece-se uma rigorosa política de não revenda, não sublicenciamento e não disponibilização pública dos dados obtidos. Ressalta-se, porém, que a distribuição imediata dos dados foi implementada inicialmente por desconhecimento da regra que exige um atraso mínimo de 15 minutos para dados em tempo real, e que o mecanismo de atraso (variável \texttt{DELAY=15} no arquivo \texttt{.env}) é meramente planejado, não implementado (ver Seção~\ref{sec:conformidade}). Assim, é necessária a realização de um estudo sobre o uso da fonte de dados (XP Invesimtimentos) pelo LTI (ou LTI Finanças) enquanto entidade jurídica singular. Esse requisito de compliance reflete-se no gerenciamento granular de permissões de acesso, que foi configurada de maneira detalhada em um banco de gerenciamento de acessos feitos no Supabase. A implantação de contêineres individuais para aquisição de dados será, futuramente, discutida com o responsável pelo \textit{feeder}. Atualmente, o acesso à API ocorre pela Internet, com autenticação por \textit{JSON Web Tokens} (JWT), controle de permissões e conexões criptografadas por TLS (HTTPS e gRPC sobre TLS), atrás do Cloudflare e do \textit{proxy} reverso Traefik. Está planejado, e ainda não implementado, que uma Rede Virtual Privada (\textit{Virtual Private Network} -- VPN), implantada com a ferramenta Tailscale no início de janeiro de 2027, passe a substituir o acesso aberto pela Internet. Mesmo após a adoção da VPN, as conexões continuarão sendo autenticadas por JWT e criptografadas com TLS (ou mecanismos equivalentes), como camadas adicionais de segurança e não como substitutas da VPN.
 
 A arquitetura do ecossistema de microsserviços promove o princípio de \textbf{Separação de Responsabilidades} (\textit{Separation of Concerns}): o qData concentra-se exclusivamente no fornecimento dos dados como serviço compartilhado, enquanto as ferramentas dos pesquisadores — painéis analíticos, algoritmos de ordens de \textit{trading} e modelos estatísticos — focam em suas lógicas específicas. Isso elimina acoplamentos indesejados e permite que diferentes membros do LTI e projetos da UFC utilizem essa infraestrutura de dados sem redundâncias.
 
@@ -61,10 +61,37 @@ O acesso à plataforma é protegido por autenticação baseada em \textit{JSON W
 \FloatBarrier
 \section{Escopo}
 
-A plataforma qData abrange a ingestão de dados de corretoras selecionadas, o armazenamento e a distribuição desses dados para consumidores internos do grupo de pesquisa LTI, com foco no projeto \textit{Análise de Séries Financeiras}. Dentro do escopo técnico estão a comunicação com um software mt5brdige, de aquisição de barras \textit{Open, High, Low, Close} (OHLC); o armazenamento otimizado com hyper-tabelas através do TimescaleDB, que viabiliza o acesso de dados em alta velocidade por meio da API; e a disponibilização desses dados via APIs externas rodando sobre três opções de protocolo de comunicação. A disponibilização de mais de um protocolo visa atender a demandas de alta velocidade para soluções back-end (protocolo gRPC), alta velocidade em aplicações web (protocolos gRPC-web), ou implementação agilizada de conexão (protocolo HTTPS).
+A plataforma qData abrange a ingestão de dados de corretoras selecionadas, o armazenamento e a distribuição desses dados para consumidores internos do grupo de pesquisa LTI, com foco no projeto \textit{Análise de Séries Financeiras}. Dentro do escopo técnico estão a comunicação com o \textit{feeder}, software de obtenção de barras \textit{Open, High, Low, Close} (OHLC); o armazenamento otimizado com hyper-tabelas através do TimescaleDB, que viabiliza o acesso de dados em alta velocidade por meio da API; e a disponibilização desses dados via APIs externas rodando sobre três opções de protocolo de comunicação. A disponibilização de mais de um protocolo visa atender a demandas de alta velocidade para soluções back-end (protocolo gRPC), alta velocidade em aplicações web (protocolos gRPC-web), ou implementação agilizada de conexão (protocolo HTTPS).
 
 
-Ao longo deste trabalho, também são analisadas as políticas de acesso a dados (compliance), o registro e ativação de usuários, o gerenciamento granular de permissões, a segurança da infraestrutura e da aplicação, e o ecossistema de outras aplicações associado ao qData. Assim, escopo do projeto é a provisão de dados em alta velocidade a partir de um núcleo central, construído com base nos padrões-ouro da engenharia de software. Por fim, a proposta constituir um tipo de Market Data System, utilizando a arquitetura Feede Handler, que é padrão-ouro no mercado em se tratando de aquisição de dados, armazenamento dos dados, e distribuição para os consumidores da rede local.
+Ao longo deste trabalho, também são analisadas as políticas de acesso a dados (compliance), o registro e ativação de usuários, o gerenciamento granular de permissões, a segurança da infraestrutura e da aplicação, e o ecossistema de outras aplicações associado ao qData. Assim, escopo do projeto é a provisão de dados em alta velocidade a partir de um núcleo central, construído com base nos padrões-ouro da engenharia de software. Por fim, a proposta constituir um tipo de Market Data System, utilizando a arquitetura Feede Handler, que é padrão-ouro no mercado em se tratando de aquisição de dados, armazenamento dos dados, e distribuição para os consumidores internos do laboratório.
+
+Cabe esclarecer o papel do ecossistema apresentado neste trabalho. O \textit{feeder}, desenvolvido por outro discente, e o \textit{dashboard}, que não está no escopo de propriedade de produto desta pesquisa, \textbf{não fazem parte da solução avaliada}: a contribuição do trabalho é o qData. O ecossistema é apresentado para contextualizar o uso do qData em um cenário mais amplo, no qual ele se relaciona com serviços desenvolvidos e mantidos por terceiros. Esse contexto sustenta uma premissa de projeto adotada ao longo do texto: um software desse tipo deve ser pensado a partir de uma perspectiva de compatibilidade inter-serviço, com padronização de interfaces e de esquemas de serialização persistentes (como o contrato \textit{Protocol Buffers} do \textit{OHLCBar}), de modo que cada serviço evolua sem quebrar os demais.
+
+\subsection{Convenções terminológicas}
+\label{sec:terminologia}
+
+O trabalho trata do desenvolvimento de um \textbf{microsserviço contextualizado dentro de um ecossistema}. O autor não é o autor do ecossistema, mas é responsável por projetar o qData considerando sua comunicabilidade com os demais serviços e sua escalabilidade para um número maior de usuários, de uma perspectiva semântica (isto é, com interfaces e esquemas de dados padronizados, cujo significado seja o mesmo para todos os consumidores). Para evitar ambiguidades, os termos abaixo são usados de forma consistente ao longo do texto:
+\begin{itemize}
+    \item \textbf{qData:} o sistema de recepção, armazenamento e distribuição de dados, microsserviço desenvolvido neste trabalho. Quando o texto diz, sem outro qualificador, ``a plataforma'', ``o sistema'' ou ``a ferramenta'', refere-se ao qData;
+    \item \textbf{Ecossistema (LTI FinHub):} o conjunto de serviços do qual o qData faz parte (\textit{feeder}, \textit{dashboard}, ferramenta de correlações, entre outros). Não é de autoria do autor e não é o objeto de avaliação, sendo descrito apenas para contextualizar o qData;
+    \item \textbf{\textit{Feeder} (ou \textit{mt5bridge}):} o software de obtenção de dados de mercado, que executa o MetaTrader 5 e envia os dados ao qData;
+    \item \textbf{Ferramenta de correlações (\textit{bootstrap correlations}):} o software de correlações, que realiza cálculos sob demanda a partir dos dados do qData;
+    \item \textbf{LTI:} o Laboratório de Tecnologias Inovadoras, instituição em que o qData é utilizado;
+    \item \textbf{LTI Finanças:} o grupo de pesquisa em finanças quantitativas do LTI, cujos pesquisadores e aplicações consomem o qData;
+    \item \textbf{Projeto \textit{Análise de Séries Financeiras}:} o projeto de pesquisa do LTI Finanças que motiva a demanda por dados e é atendido pelo qData.
+\end{itemize}
+
+\subsection{Delimitação do que foi avaliado e do que ficou fora do trabalho}
+\label{sec:delimitacao}
+
+\textbf{Dados avaliados:} barras OHLCV (\textit{Open, High, Low, Close, Volume}) de 1 minuto do contrato futuro de Mini-Índice Ibovespa (\texttt{WIN}; nos ensaios, os contratos \texttt{WING26} e \texttt{WINJ26}), de janeiro a abril de 2026.
+
+\textbf{Tipos de consulta avaliados:} consultas históricas de baixo a alto volume de dados, de 31 a 33.291 barras por consulta, por meio dos protocolos HTTPS, gRPC-Web e gRPC (Capítulo~5).
+
+\textbf{Usuários e aplicações considerados:} dois \textit{clients} (a ferramenta de correlações e o \textit{dashboard}, com seus respectivos usuários) e dois pesquisadores que usam a API diretamente (Seção~\ref{sec:adocao}). O desempenho foi medido a partir de um único cliente de teste.
+
+\textbf{Fora do trabalho:} outros ativos e outras granularidades (inclusive dados em nível de \textit{tick} e de microssegundos); execução de ordens e dados para \textit{Order Routing} de baixíssima latência; testes de carga com múltiplos clientes simultâneos; medição de disponibilidade e de recuperação a falhas; a implementação do atraso regulamentar de 15 minutos, da VPN e de um sistema de \textit{compliance}, que são apenas planejados; e a validação jurídica do uso dos dados junto à B3, à corretora e à MetaQuotes, ainda sem resposta.
 
 \begin{figure}[H]
     \centering
@@ -84,24 +111,49 @@ Por outro lado, estão categoricamente fora do escopo desta plataforma:
 
 \subsection{Objetivo Geral}
 
-Projetar e implementar uma plataforma centralizada e de alta disponibilidade para distribuição de séries temporais financeiras em rede local para o projeto \textit{Análise de Séries Financeiras} do LTI.
+Projetar e implementar uma plataforma centralizada e estável para distribuição de barras OHLCV (\textit{Open, High, Low, Close, Volume}) do contrato futuro de Mini-Índice Ibovespa, em consultas de baixo a alto volume de dados, para o projeto \textit{Análise de Séries Financeiras} do LTI.
 
 \subsection{Objetivos Específicos}
 
 \begin{itemize}
     \item Implementar um núcleo de ingestão e armazenamento de dados utilizando o \textit{framework} FastAPI e o banco de dados PostgreSQL
-    \item Receber dados oriundos da solução \textit{mt5bridge}, desenvolvida por \citeonline{oliveira2026} para obter dados de mercado com atraso mínimo e extremamente atuais.
-    \item Implementar serviços de distribuição de dados aos consumidores utilizando os protocolos gRPC, gRPC-web e HTTPS, disponibilizando-os em uma rede local interna do LTI Finanças;
-    \item Estabelecer mecanismos iniciais para a garantia de disponibilidade, abrangendo a implementação de testes unitários (via \texttt{pytest}) e a implementação de fluxos de integração contínua (GitHub Actions), que utilizam estes testes.
-    \item Comparar o desempenho das interfaces de distribuição (gRPC, gRPC-Web e HTTPS) em termos de latência e consumo de banda
+    \item Receber dados oriundos do \textit{feeder} (\textit{mt5bridge}), desenvolvido por \citeonline{oliveira2026}, responsável pela aquisição dos dados de mercado.
+    \item Implementar serviços de distribuição de dados aos consumidores utilizando os protocolos gRPC, gRPC-web e HTTPS, disponibilizando-os aos pesquisadores do LTI Finanças por meio de API autenticada (atualmente acessada pela Internet; o confinamento em rede privada via VPN está planejado para o início de janeiro de 2027);
+    \item Estabelecer mecanismos iniciais para a garantia de estabilidade (redução do risco de falhas introduzidas durante alterações e \textit{deploys}), abrangendo a implementação de testes unitários (via \texttt{pytest}) e a implementação de fluxos de integração contínua (GitHub Actions), que utilizam estes testes.
+    \item Comparar o desempenho das interfaces de distribuição (gRPC, gRPC-Web e HTTPS) em termos de latência, vazão e volume de dados recebido (tamanho da resposta), em ensaios com um único cliente e cinco repetições por cenário
     \item Documentar formalmente as políticas de controle de acesso
     \item Discutir políticas de compliance para distribuição de dados, mediante pesquisa e também por meio de contato direto com a B3 (porém, a implementação de um sistema de compliance está fora do escopo deste trabalho)
 \end{itemize}
 
+\section{Contribuição do Autor e Dependências do qData}
+\label{sec:contribuicao}
+
+Para que o leitor identifique o que é contribuição deste trabalho e o que foi desenvolvido por outras pessoas ou já existia, a Tabela~\ref{tab:contribuicoes} resume a autoria de cada componente do ecossistema.
+
+\begin{table}[H]
+  \centering
+  \caption{Autoria dos componentes do ecossistema e relação com o qData.}
+  \label{tab:contribuicoes}
+  \small
+  \begin{tabular}{p{2.6cm}p{3.1cm}p{3.5cm}p{5.2cm}}
+    \toprule
+    \textbf{Componente} & \textbf{Conceituação} & \textbf{Desenvolvimento} & \textbf{Relação com o qData} \\
+    \midrule
+    qData (núcleo de armazenamento e distribuição) & O autor & O autor (Luis Maia) & Objeto deste trabalho. \\
+    \textit{Feeder} (\textit{mt5bridge}) & O autor & Evamberto [sobrenome a completar] & O qData depende dele para a ingestão dos dados de mercado, enviados via REST/HTTPS. \\
+    \textit{Dashboard} & [a confirmar] & Victor [sobrenome a completar] & Consome os dados distribuídos pelo qData; não faz parte da solução avaliada. \\
+    Ferramenta de correlações (\textit{bootstrap}) & O autor & Marcos Muniz & Consome a API do qData; não faz parte da solução avaliada. \\
+    Tecnologias preexistentes (MetaTrader 5, PostgreSQL/TimescaleDB, Supabase, \textit{proxy} Traefik, gRPC) & Terceiros & Terceiros & Adotadas pelo qData como dependências externas; não foram desenvolvidas neste trabalho. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Em síntese, a contribuição específica deste trabalho é o qData: o projeto e a implementação da ingestão, da persistência, do controle de acesso e das interfaces de distribuição (HTTPS, gRPC-Web e gRPC), bem como a avaliação de desempenho comparativa apresentada no Capítulo~5. O \textit{feeder} foi concebido pelo autor, mas desenvolvido por Evamberto, e a ferramenta de correlações foi concebida pelo autor e desenvolvida por Marcos Muniz. O qData é, ao mesmo tempo, dependente do \textit{feeder} para obter dados e provedor de dados para o \textit{dashboard} e para a ferramenta de correlações.
+
 \newpage
 \section{Organização do Trabalho}
 
-Este trabalho está organizado em seis capítulos, estruturados da seguinte forma:
+Este trabalho está organizado em cinco capítulos, estruturados da seguinte forma:
 
 \begin{itemize}
     \item \textbf{Capítulo 1 -- Introdução:} Apresenta a contextualização do problema enfrentado pelos pesquisadores do Laboratório de Tecnologias Inovadoras (LTI) no acesso a dados financeiros. Expõe a justificativa para a criação da plataforma, definindo a questão norteadora, o escopo do projeto e os objetivos geral e específicos a serem alcançados.
@@ -110,10 +162,8 @@ Este trabalho está organizado em seis capítulos, estruturados da seguinte form
     
     \item \textbf{Capítulo 3 -- Metodologia:} Detalha o processo de desenvolvimento do sistema de forma pragmática, desde a concepção arquitetural até a implementação. O capítulo descreve a modelagem do sistema, a implementação da persistência (utilizando hyper-tabelas e estratégia de \textit{Upsert}), a construção das interfaces de distribuição, além da estruturação dos testes automatizados e fluxos de integração contínua (CI).
     
-    \item \textbf{Capítulo 4 -- Cronograma:} Apresenta o planejamento temporal de todas as atividades envolvidas no trabalho. Expõe como as etapas de levantamento de requisitos, implementação das funcionalidades, testes, validação e escrita do documento foram distribuídas ao longo dos meses de execução do projeto.
+    \item \textbf{Capítulo 4 -- Resultados:} Expõe e discute os resultados obtidos com o funcionamento do sistema em produção. O capítulo engloba avaliações e métricas de desempenho, comparando os meios de distribuição (gRPC, gRPC-Web e HTTPS). Também detalha o sistema de segurança e controle granular de acessos (via Supabase) e relata a efetiva adoção da plataforma pelos pesquisadores do ecossistema do LTI Finanças.
     
-    \item \textbf{Capítulo 5 -- Resultados:} Expõe e discute os resultados obtidos com o funcionamento do sistema em produção. O capítulo engloba avaliações e métricas de desempenho, comparando os meios de distribuição (gRPC, gRPC-Web e HTTPS). Também detalha o sistema de segurança e controle granular de acessos (via Supabase) e relata a efetiva adoção da plataforma pelos pesquisadores do ecossistema do LTI Finanças.
-    
-    \item \textbf{Capítulo 6 -- Conclusão:} Delineia as considerações finais sobre o trabalho realizado, verificando o cumprimento dos objetivos propostos. Discute as limitações técnicas ou organizacionais da solução desenvolvida e enumera propostas de melhorias e trabalhos futuros para a evolução contínua da infraestrutura de dados.
+    \item \textbf{Capítulo 5 -- Conclusão:} Delineia as considerações finais sobre o trabalho realizado, verificando o cumprimento dos objetivos propostos. Discute as limitações técnicas ou organizacionais da solução desenvolvida e enumera propostas de melhorias e trabalhos futuros para a evolução contínua da infraestrutura de dados.
 \end{itemize}
 \newpage
