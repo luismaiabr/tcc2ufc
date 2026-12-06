@@ -44,6 +44,11 @@ Dispon{\'\i}vel em: \url{https://datatracker.ietf.org/doc/html/rfc7519}. Acesso
 Monografia (Trabalho de Conclusão de Curso) --- Universidade Federal do
   Ceará, Russas, 2026.}
 
+\bibitem[Richardson 2018]{richardson2018microservices}
+\abntrefinfo{Richardson}{RICHARDSON}{2018}
+{RICHARDSON, C. \textbf{Microservices Patterns: with examples in Java}. Shelter
+  Island, NY: Manning Publications, 2018.}
+
 \bibitem[{Supabase} 2020]{supabase2020}
 \abntrefinfo{{Supabase}}{{Supabase}}{2020}
 {{Supabase}. \textbf{Supabase: The open source firebase alternative}. 2020.

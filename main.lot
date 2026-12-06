@@ -1,11 +1,11 @@
 \babel@toc {brazil}{}\relax 
 \babel@toc {brazil}{}\relax 
 \contentsline {table}{\numberline {1}{\ignorespaces Autoria dos componentes do ecossistema e relação com o qData.}}{22}{table.caption.15}%
-\contentsline {table}{\numberline {2}{\ignorespaces Definição dos cenários de teste (horários em UTC, ano de 2026).}}{52}{table.caption.27}%
-\contentsline {table}{\numberline {3}{\ignorespaces Cenário 1 — Baixo Volume: métricas por protocolo (5 repetições, 31 barras).}}{55}{table.caption.28}%
-\contentsline {table}{\numberline {4}{\ignorespaces Cenário 2 — Volume Intermediário: métricas por protocolo (5 repetições, 301 barras).}}{55}{table.caption.29}%
-\contentsline {table}{\numberline {5}{\ignorespaces Cenário 3a — Alto Volume: métricas por protocolo (5 repetições, 16.865 barras).}}{56}{table.caption.30}%
-\contentsline {table}{\numberline {6}{\ignorespaces Cenário 3b — Alto Volume: métricas por protocolo (5 repetições, 20.820 barras).}}{56}{table.caption.31}%
-\contentsline {table}{\numberline {7}{\ignorespaces Cenário 3c — Alto Volume: métricas por protocolo (5 repetições, 33.291 barras).}}{57}{table.caption.32}%
-\contentsline {table}{\numberline {8}{\ignorespaces Protocolo com melhor valor médio por medida e cenário (5 repetições; diferenças pequenas devem ser lidas como empate técnico).}}{58}{table.caption.35}%
-\contentsline {table}{\numberline {9}{\ignorespaces Cronograma de execução das atividades do TCC}}{72}{table.caption.41}%
+\contentsline {table}{\numberline {2}{\ignorespaces Definição dos cenários de teste (horários em UTC, ano de 2026).}}{51}{table.caption.28}%
+\contentsline {table}{\numberline {3}{\ignorespaces Cenário 1 — Baixo Volume: métricas por protocolo (5 repetições, 31 barras).}}{54}{table.caption.29}%
+\contentsline {table}{\numberline {4}{\ignorespaces Cenário 2 — Volume Intermediário: métricas por protocolo (5 repetições, 301 barras).}}{54}{table.caption.30}%
+\contentsline {table}{\numberline {5}{\ignorespaces Cenário 3a — Alto Volume: métricas por protocolo (5 repetições, 16.865 barras).}}{55}{table.caption.31}%
+\contentsline {table}{\numberline {6}{\ignorespaces Cenário 3b — Alto Volume: métricas por protocolo (5 repetições, 20.820 barras).}}{55}{table.caption.32}%
+\contentsline {table}{\numberline {7}{\ignorespaces Cenário 3c — Alto Volume: métricas por protocolo (5 repetições, 33.291 barras).}}{56}{table.caption.33}%
+\contentsline {table}{\numberline {8}{\ignorespaces Protocolo com melhor valor médio por medida e cenário (5 repetições; diferenças pequenas devem ser lidas como empate técnico).}}{57}{table.caption.36}%
+\contentsline {table}{\numberline {9}{\ignorespaces Cronograma de execução das atividades do TCC}}{71}{table.caption.42}%

@@ -4,14 +4,14 @@ A metodologia adotada neste trabalho foi estruturada para orientar o desenvolvim
 
 \section{Visão geral da metodologia}
 
-O ponto de partida desta pesquisa é a necessidade de responder à questão proposta anteriormente: como fornecer, de forma centralizada, sem dependências do MT5 e com baixa latência, dados em tempo real do ativo Mini-Índice Ibovespa para os pesquisadores do LTI ? A partir desse problema, a metodologia foi organizada como um processo prático e incremental, no qual os requisitos do produto, a arquitetura da solução e as e a implementação técnica evoluem em conjunto.
+O ponto de partida desta pesquisa é a necessidade de responder à questão proposta anteriormente: como fornecer, de forma centralizada, sem dependências do MT5 e com baixa latência, dados em tempo real do ativo Mini-Índice Ibovespa para os pesquisadores do LTI ? A partir desse problema, a metodologia foi organizada como um processo prático e incremental, no qual os requisitos do produto, a arquitetura da solução e a implementação técnica evoluem em conjunto.
 
 Em vez de assumir um planejamento rígido e integral desde o início, como por exemplo um planejamento do tipo cascata, a proposta admite a incorporação gradual de requisitos e ajustes técnicos decorrentes das demandas advindas dos consumidores e das necessidades técnicas supervenientes. Tal dinamicidade exige, notavelmente, que haja um grau adequado de padronização de interfaces \textit{back-end} e camadas-\textit{controller} de dados no que diz respeito à API da plataforma.
 
 Para além de questões de integração, esse \textit{framework} é adequado porque muitos requisitos funcionais advêm de demandas de usuários reais do laboratório que emergem com o tempo. Tais demandas, frequentemente, não são de conhecimento dos engenheiros. Em outras palavras, não se dispõe de pleno conhecimento \textit{a priori} do universo do problema. Neste estudo, os usuários do qData realizam principalmente pesquisas com estatística avançada, redes neurais e processos estocásticos. Assim, o produto deve ser flexível o suficiente para acomodar diferentes necessidades, e robusto o suficiente para garantir a imutabilidade das interfaces e a operabilidade contínua do ecossistema de serviços (\textit{feeder}, qData, \textit{dashboard}, etc). Por exemplo, se surge a necessidade de fazer ajustes matemáticos nos dados, tal como o ajuste da escala utilizada em cada período cronológico, surgem perguntas como as seguintes:
 \begin{itemize}
-    \item As transformações matemáticas nos dados OCHLV impactam o funcionamento lógico dos serviços do ecossistema?
-    \item Onde devo fazer a transormação: no \textit{feeder}, no qData ou no \textit{dashboard}?
+    \item As transformações matemáticas nos dados OHLCV impactam o funcionamento lógico dos serviços do ecossistema?
+    \item Onde devo fazer a transformação: no \textit{feeder}, no qData ou no \textit{dashboard}?
     \item Devo oferecer novos endpoints de dados, ou adicionar um parâmetro de escala aos endpoints já existentes?
 \end{itemize}
 
@@ -32,7 +32,7 @@ Essas questões guiarão tanto o projeto quanto a implementação da avaliação
 
 \section{Fontes de conhecimento e delimitação do estudo}
 
-Não fazem parte do escopo a execução automática de ordens, a gestão de risco de estratégias de \textit{trading} e o desenvolvimento de ferramentas analíticas finais dos usuários. Nesse contexto, desenvolve-se uma solução de Market Data, isto é, provimento de dados de mercado em alta vazão para recuperação de dados persistidos no banco de dados. Por hora, não faz parte do escopo deste projeto prover dados com latência ultra-baixa, pois isso iria requerer no qData uma arquitetura orientada a eventos. Nesse sentido, o presente trabalho ainda não é o ideal para prover da dodos para execução de ordens de \textit{trading} em baixíssima latência (Order Routing). Convém reiterar: provê-se alta vazão e dados suficientemente recentes para Market Data, mas não direcionados a Order Routing. A construção de um eventual microsserviço de Order Routing para esse ecossistema consiste em uma extensão viável sob a ótica de engenharia de software, contudo tal escopo não é abordado neste trabalho.
+Não fazem parte do escopo a execução automática de ordens, a gestão de risco de estratégias de \textit{trading} e o desenvolvimento de ferramentas analíticas finais dos usuários. Nesse contexto, desenvolve-se uma solução de Market Data, isto é, provimento de dados de mercado em alta vazão para recuperação de dados persistidos no banco de dados. Por hora, não faz parte do escopo deste projeto prover dados com latência ultra-baixa, pois isso iria requerer no qData uma arquitetura orientada a eventos. Nesse sentido, o presente trabalho ainda não é o ideal para prover dados para execução de ordens de \textit{trading} em baixíssima latência (Order Routing). Convém reiterar: provê-se alta vazão e dados suficientemente recentes para Market Data, mas não direcionados a Order Routing. A construção de um eventual microsserviço de Order Routing para esse ecossistema consiste em uma extensão viável sob a ótica de engenharia de software, contudo tal escopo não é abordado neste trabalho.
 
 \section{Desenvolvimento incremental da solução}
 
@@ -52,9 +52,9 @@ A implementação foi conduzida de forma incremental, partindo de um esboço mac
 
 \subsection{Especificação do Contrato de Dados}
 
-Por fim, os requisitos de domínio direcionaram o armazenamento da categoria de dados \textit{Open, High, Low, Close, Volume} (OHLCV) (\textit{Open, High, Low, Close, Volume}) para o ativo Mini-Índice Ibovespa, com granularidade de 1 minuto e frequência de atualização de 1 minuto para os dados em tempo real. A escolha por essa categoria de dados se deve ao fato de que ela é amplamente utilizada em análises financeiras e estratégias de \textit{trading}. A estrutura de dados (.proto) foi definida conforme o Código-fonte \ref{lst:ohlcbar} apresentado a seguir:
+Por fim, os requisitos de domínio direcionaram o armazenamento da categoria de dados \textit{Open, High, Low, Close, Volume} (OHLCV) para o ativo Mini-Índice Ibovespa, com granularidade de 1 minuto e frequência de atualização de 1 minuto para os dados em tempo real. A escolha por essa categoria de dados se deve ao fato de que ela é amplamente utilizada em análises financeiras e estratégias de \textit{trading}. A estrutura de dados (.proto) foi definida conforme o Código-fonte \ref{lst:ohlcbar} apresentado a seguir:
 
-\begin{lstlisting}[language=C, caption={Estrutura da mensagem OHLCBar em Protocol Buffers}, label={lst:ohlcbar}, frame=single, numbers=left]
+\begin{lstlisting}[float=!htbp, language=C, caption={Estrutura da mensagem OHLCBar em Protocol Buffers}, label={lst:ohlcbar}, frame=single, numbers=left]
 message OHLCBar {
     // Optional fields
     optional int64 id = 1;
@@ -65,8 +65,8 @@ message OHLCBar {
     
     // Required fields
     int64 time = 6; // Unix timestamp in seconds
-    string time_utc = 7; // \gls{ISO} 8601 \gls{UTC}
-    string time_sp = 8; // \gls{ISO} 8601 Sao Paulo
+    string time_utc = 7; // ISO 8601 UTC
+    string time_sp = 8; // ISO 8601 Sao Paulo
     double open = 9;
     double high = 10;
     double low = 11;
@@ -79,13 +79,12 @@ message OHLCBar {
 
 A solução é implementada em módulos, de modo que cada parte possa ser testada isoladamente antes da integração completa. A arquitetura é orientada à separação de responsabilidades, para que a evolução de um componente não comprometa os demais, e nesse sentido faz uso amplo de \textit{containers} Docker. Desta forma, estruturam-se três microsserviços: o \textit{feeder}, responsável pela ingestão de dados; o qData, responsável pela persistência e consulta dos dados; e o \textit{dashboard}, que não constitui o foco principal deste trabalho por não pertencer ao seu escopo de propriedade de produto (`\textit{product ownership}'), atuando essencialmente como fonte de demandas e de requisitos. O \textit{feeder} (\textit{mt5bridge}) foi desenvolvido por outro discente, e o \textit{dashboard} é mantido fora do escopo deste trabalho; ambos são descritos apenas para contextualizar o uso do qData em um cenário mais amplo, e não como partes da solução avaliada. Por isso, o qData é projetado com foco na compatibilidade inter-serviço, por meio de interfaces padronizadas e de esquemas de serialização persistentes (contrato \textit{Protocol Buffers} e API versionada), que permitem a evolução independente de cada serviço.
 
-Uma regra de \textit{design} importante a ser integrada à arquitetura do presente ecossistema – o ecossistema em que o qData está inserido – é o princípio da independência de dados, descrito por Chris Richardson \cite{newman2015building}. Essa abordagem sugere que sistemas de banco de dados concentrados em um único nó com a finalidade de servir módulos cujos propósitos são distintos gerariam problemas de acoplamento complicados e, sobretudo, desnecessários. Ele discorre:
+Uma regra de \textit{design} importante a ser integrada à arquitetura do presente ecossistema – o ecossistema em que o qData está inserido – é o princípio da independência de dados (um banco de dados por serviço), descrito por \citeonline{richardson2018microservices}. Essa abordagem sugere que sistemas de banco de dados concentrados em um único nó com a finalidade de servir módulos cujos propósitos são distintos gerariam problemas de acoplamento complicados e, sobretudo, desnecessários. Segundo o autor:
 
 \begin{citacao}
-Uma característica chave da arquitetura de microsserviços é que os serviços são fracamente acoplados e se comunicam apenas via APIs [...] Em tempo de desenvolvimento, os desenvolvedores podem alterar o esquema de um serviço sem precisarem coordenar com desenvolvedores que trabalham em outros serviços. Em tempo de execução, os serviços são isolados uns dos outros — por exemplo, um serviço nunca será bloqueado porque outro serviço detém um bloqueio no banco de dados.
+Uma característica chave da arquitetura de microsserviços é que os serviços são fracamente acoplados e se comunicam apenas via APIs [...] Em tempo de desenvolvimento, os desenvolvedores podem alterar o esquema de um serviço sem precisarem coordenar com desenvolvedores que trabalham em outros serviços. Em tempo de execução, os serviços são isolados uns dos outros — por exemplo, um serviço nunca será bloqueado porque outro serviço detém um bloqueio no banco de dados. \cite[tradução nossa]{richardson2018microservices}
 \end{citacao}
 
-\newpage
 Em termos práticos, isso implica, por exemplo, possibilidades tais como a utilização de um banco de dados no serviço qData (PostgreSQL) e um outro banco de dados próprio no serviço de cálculos (SQLite). Seguindo essa diretriz, seria possível conceber o armazenamento, no qData, de dados numéricos agregados, provenientes de cálculos matemáticos, em consonância da ideia de um ``centro de dados''. Entretanto, o princípio de microsserviços em discussão recomenda um banco de dados próprio para cada serviço, preferencialmente rodando em contêineres. Nesse sentido, quanto à disciplina científica ``Engenharia de Software'', o presente trabalho realiza o seguinte adendo ao conceito de microsserviço:
 
 \begin{framed}
@@ -98,9 +97,9 @@ Para garantir a retrocompatibilidade e permitir a evolução contínua dos servi
 
 \subsection{Políticas de Acesso por Perfil}
 
-O controle de acesso é gerenciado em um banco de dados em nuvem (Supabase) utilizando o conceito de (\textit{permission definitions table} - Tabela de Definição de Premissões). Uma tabela com definições de permissões é utilizada, e cada linha possui uma \textit{permission\_def}. Em uma segunda tabela, \textit{user\_permissions}, atribuimos aos usuários do sistema determinada permissão que foi definida na tabela \textit{permission\_def}. Por fim, o sistema verifica no banco de dados se o usuário tem permissão para realizar a operação solicitada. Dito isto, constata-se que há um problema no atual sistema: cada requisição gera uma consulta ao banco de dados. Como correção planejada (ainda não implementada), as informações de \textit{user\_permissions} de cada usuário serão codificadas dentro do token de acesso que ele recebe ao se autenticar, de modo que a verificação passe a ser feita apenas por processamento lógico.
+O controle de acesso é gerenciado em um banco de dados em nuvem (Supabase) utilizando o conceito de (\textit{permission definitions table} - Tabela de Definição de Permissões). Uma tabela com definições de permissões é utilizada, e cada linha possui uma \textit{permission\_def}. Em uma segunda tabela, \textit{user\_permissions}, atribuímos aos usuários do sistema determinada permissão que foi definida na tabela \textit{permission\_def}. Por fim, o sistema verifica no banco de dados se o usuário tem permissão para realizar a operação solicitada. Dito isto, constata-se que há um problema no atual sistema: cada requisição gera uma consulta ao banco de dados. Como correção planejada (ainda não implementada), as informações de \textit{user\_permissions} de cada usuário serão codificadas dentro do token de acesso que ele recebe ao se autenticar, de modo que a verificação passe a ser feita apenas por processamento lógico.
 
-Tal token é orindo de um um endpoint de autenticação. Sempre que uma requisição é feita à API,  o token é enviado em anexo, no cabeçalho, e a API verifica a identidade através de processamento lógico, feito na CPU do computador. Utilizamos o token JWT (\textit{JSON Web Tokens}) para realizar a autenticação. A princípio, a verificação de controle de permissão seria lógica, isto é, comparação do token contra o código do sistema, todo este processo ocorrendo na CPU. Entretanto, como verificado anteriormente, houve um erro de implementação do autor, o qual faz com que o sistema atual ainda gere consultas de autenticação ao banco de dados a cada requisição (ver Seção~\ref{sec:seguranca}).
+Tal token é oriundo de um \textit{endpoint} de autenticação. Sempre que uma requisição é feita à API,  o token é enviado em anexo, no cabeçalho, e a API verifica a identidade através de processamento lógico, feito na CPU do computador. Utilizamos o token JWT (\textit{JSON Web Tokens}) para realizar a autenticação. A princípio, a verificação de controle de permissão seria lógica, isto é, comparação do token contra o código do sistema, todo este processo ocorrendo na CPU. Entretanto, como verificado anteriormente, houve um erro de implementação do autor, o qual faz com que o sistema atual ainda gere consultas de autenticação ao banco de dados a cada requisição (ver Seção~\ref{sec:seguranca}).
 
 \subsection{Ownership dos Microsserviços}
 
@@ -175,13 +174,13 @@ O desenvolvimento e a eventual disponibilização da plataforma qData impõem a 
 
 A B3 regula, por meio de sua Política de Consumo e Política Comercial de \textit{Market Data}, os critérios sob os quais cotações e negócios de suas plataformas de negociação podem ser consumidos ou disponibilizados a terceiros. Como o qData provê acesso estruturado a dados financeiros no âmbito laboratorial, identificou-se a necessidade de assegurar que tal fluxo não seja enquadrado como redistribuição não autorizada.
 
-Diante disso, formalizou-se o envio de consulta aos setores competentes da corretora parceira (XP Investimentos), da fornecedora da tecnologia de captura (MetaQuotes) e dos canais de negociação da B3. O corpo do documento protocolado encontra-se reproduzido integralmente no Anexo~\ref{anexo:email}, contemplando o esclarecimento sobre:
+Diante disso, enviou-se consulta formal à B3, pelo endereço \texttt{negociacao@b3.com.br}, e redigiu-se uma consulta de mesmo teor à corretora parceira (XP Investimentos) e à fornecedora da tecnologia de captura (MetaQuotes), cujo envio está planejado. O corpo do e-mail destinado a essas duas entidades encontra-se reproduzido integralmente no Anexo~\ref{anexo:email}. As consultas buscam o esclarecimento sobre:
 \begin{enumerate}
     \item A possibilidade de enquadramento da solução sob as hipóteses de isenção ou regime especial para uso exclusivamente acadêmico, científico e não comercial;
     \item A regularidade da extração programática e custódia local de cotações perante as licenças de uso das ferramentas;
     \item A eventual necessidade de celebração de Termo de Adesão e Licenciamento institucional formal.
 \end{enumerate}
-Ressalva-se que as respostas dessas entidades ainda não foram recebidas, de modo que o enquadramento do uso como acadêmico e interno permanece uma premissa do projeto, ainda não confirmada formalmente. Como diretriz de governança, o projeto estabelece que a ampliação do escopo operacional da ferramenta e a admissão de novos usuários permanecem expressamente condicionadas aos direcionamentos oficiais emitidos pelas referidas entidades.
+Ressalva-se que a resposta da B3 ainda não foi recebida e que a consulta à XP Investimentos e à MetaQuotes ainda não foi enviada, de modo que o enquadramento do uso como acadêmico e interno permanece uma premissa do projeto, ainda não confirmada formalmente. Como diretriz de governança, o projeto estabelece que a ampliação do escopo operacional da ferramenta e a admissão de novos usuários permanecem expressamente condicionadas aos direcionamentos oficiais emitidos pelas referidas entidades.
 
 \subsection{Planejamento de restrição de dados com atraso (\textit{delayed market data})}
 
@@ -220,7 +219,6 @@ A coleta é estritamente minimizada aos campos estritamente necessários para au
 Por fim, reitera-se que a ferramenta qData não realiza execução de ordens, recomendação de investimentos ou qualquer outra atividade sujeita à regulação da Comissão de Valores Mobiliários (CVM), mantendo-se estritamente no domínio de infraestrutura de dados para fins de pesquisa acadêmica.
 
 
-% REVISÃO NECESSÁRIA
 \section{Síntese}
 
-Concluindo, a metodologia combina fundamentação teórica, desenvolvimento incremental e validação experimental para construir uma solução centralizada de dados financeiros voltada ao LTI. O foco do trabalho está em demonstrar que é possível oferecer acesso compartilhado a dados históricos da categoria \textit{Market Data} em tempo real com baixa latência, buscando estabilidade e reduzindo o esforço individual de integração por parte dos pesquisadores. Por fim, a metodologia visa aplicar os conhecimentos da grade curricular do Bacharelado em Engenharia de Software oferecido pelo Campus de Russas da Universidade Federal do Ceará, uma oportunidade de aplicação de técnicas de engenharia topo de linha. Definitivamente, esta metodologia é uma tentativa de orientar a construção de uma solução robusta e "headless" para provimento de dados e viabilização de experimentos. Mais do que isso, é um passo inicial para iniciativas e operações mais eficazes na engenharia de software aplicada às finanças quantitativas.
+Concluindo, a metodologia combina fundamentação teórica, desenvolvimento incremental e validação experimental para construir uma solução centralizada de dados financeiros voltada ao LTI. O foco do trabalho está em demonstrar que é possível oferecer acesso compartilhado a dados históricos da categoria \textit{Market Data} em tempo real com baixa latência, buscando estabilidade e reduzindo o esforço individual de integração por parte dos pesquisadores. Por fim, a metodologia visa aplicar os conhecimentos da grade curricular do Bacharelado em Engenharia de Software oferecido pelo Campus de Russas da Universidade Federal do Ceará, uma oportunidade de aplicação de técnicas de engenharia topo de linha. Definitivamente, esta metodologia é uma tentativa de orientar a construção de uma solução robusta e \textit{headless} para provimento de dados e viabilização de experimentos. Mais do que isso, é um passo inicial para iniciativas e operações mais eficazes na engenharia de software aplicada às finanças quantitativas.

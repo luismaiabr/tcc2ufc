@@ -1,4 +1,5 @@
 \chapter{RESULTADOS}
+\label{chap:resultados}
 
 A condução deste trabalho proporcionou resultados tanto técnicos quanto organizacionais e de adoção, que são detalhados a seguir.
 
@@ -11,7 +12,7 @@ Para avaliar empiricamente as vantagens de cada protocolo implementado, foram co
 
 \textbf{Equipamento e rede.} O cliente de teste foi executado em um computador pessoal com processador Intel Core i5-1135G7 (11ª geração, 4 núcleos e 8 \textit{threads}, 2,4~GHz), 24~GB de memória RAM e sistema operacional Windows~11, utilizando o ambiente Node.js. A conexão com a Internet era residencial (provedor Brisanet), estável, de 700~Mbps. O servidor testado foi o \textit{qData\_service} em produção, no domínio \texttt{uptoken.cloud}, acessado pela Internet pública, isto é, os resultados incluem a latência de rede real entre o cliente e o servidor, e não um ambiente de laboratório isolado. Não foram registradas as especificações do servidor nem a carga concorrente de outros usuários durante as medições, o que constitui uma limitação (ver Seção~\ref{sec:ameacas_benchmark}).
 
-\textbf{Dados consultados.} Todas as consultas utilizaram o contrato futuro de Mini-Índice \texttt{WING26} (barras OHLC com \textit{timeframe} M1). Quando a janela atravessa o vencimento do contrato (dia 15 do mês par, às 18h UTC), o cliente divide a consulta em segmentos e consulta o contrato seguinte (\texttt{WINJ26}); isso ocorre nos Cenários 3b e 3c. Foram definidos cinco cenários de janela fixa, descritos na Tabela~\ref{tab:cenarios-definicao}. Ressalta-se que a janela de cada cenário é fixa e idêntica nas repetições e nos três protocolos, e não aleatória.
+\textbf{Dados consultados.} Todas as consultas utilizaram o contrato futuro de Mini-Índice \texttt{WING26} (barras OHLCV com \textit{timeframe} M1). Quando a janela atravessa o vencimento do contrato (dia 15 do mês par, às 18h UTC), o cliente divide a consulta em segmentos e consulta o contrato seguinte (\texttt{WINJ26}); isso ocorre nos Cenários 3b e 3c. Foram definidos cinco cenários de janela fixa, descritos na Tabela~\ref{tab:cenarios-definicao}. Ressalta-se que a janela de cada cenário é fixa e idêntica nas repetições e nos três protocolos, e não aleatória.
 
 \begin{table}[H]
   \centering
@@ -69,7 +70,7 @@ O primeiro cenário simula consultas de poucos minutos (31 barras), representand
 \subsection{Cenário 2 — Volume Intermediário}
 \label{sec:cenario2}
 
-O segundo cenário simula uma janela de aproximadamente 5~horas de pregão, com \textbf{301~barras} OHLC~M1 por execução.
+O segundo cenário simula uma janela de aproximadamente 5~horas de pregão, com \textbf{301~barras} OHLCV~M1 por execução.
 \begin{table}[H]
   \centering
   \caption{Cenário 2 — Volume Intermediário: métricas por protocolo (5 repetições, 301 barras).}
@@ -211,9 +212,9 @@ A Tabela~\ref{tab:sintese-protocolos} resume qual protocolo obteve o melhor valo
 
 \textbf{Baixo e médio volume (Cenários 1 e 2).} O HTTPS apresentou a menor latência média (182,24 e 207,19~ms, contra 198,53 e 241,69~ms do gRPC nativo e 224,44 e 314,18~ms do gRPC-Web) e a maior vazão. O gRPC nativo teve o menor TTFB.
 
-\textbf{Alto volume (Cenários 3a, 3b e 3c).} Os protocolos gRPC superaram o HTTPS em algumas medidas. No Cenário 3a, o gRPC nativo foi o mais rápido (3.626,21~ms, contra 4.122,74~ms do HTTPS e 4.631,74~ms do gRPC-Web) e teve a maior vazão (4.718,20 contra 4.097,14~barras/s no HTTPS). No Cenário 3c, a latência foi praticamente a mesma nos três protocolos (cerca de 7.800~ms), mas o gRPC nativo teve a maior vazão média (4.640,23 contra 4.282,83~barras/s) e, em todos os cenários de alto volume, o TTFB dos protocolos gRPC foi menor que o do HTTPS (por exemplo, 198 contra 291~ms no Cenário 3c). Em contrapartida, no Cenário 3b o HTTPS foi claramente mais rápido (4.593,17~ms, contra 6.476,57~ms do gRPC nativo e 6.678,27~ms do gRPC-Web), e o gRPC teve maior variabilidade entre repetições (por exemplo, desvio padrão de 478,98~ms do gRPC nativo no Cenário 3a, contra 181,08~ms do HTTPS).
+\textbf{Alto volume (Cenários 3a, 3b e 3c).} Os protocolos gRPC superaram o HTTPS em algumas medidas. No Cenário 3a, o gRPC nativo foi o mais rápido (3.626,21~ms, contra 4.122,74~ms do HTTPS e 4.631,74~ms do gRPC-Web) e teve a maior vazão (4.718,20 contra 4.097,14~barras/s no HTTPS). No Cenário 3c, a latência foi praticamente a mesma nos três protocolos (cerca de 7.800~ms), mas o gRPC nativo teve a maior vazão média (4.640,23 contra 4.282,83~barras/s) e, em todos os cenários de alto volume, o TTFB dos protocolos gRPC foi menor que o do HTTPS (por exemplo, 198 contra 291~ms no Cenário 3c). Em contrapartida, no Cenário 3b o HTTPS foi claramente mais rápido (4.593,25~ms, contra 6.476,65~ms do gRPC nativo e 6.678,30~ms do gRPC-Web), e o gRPC teve maior variabilidade entre repetições (por exemplo, desvio padrão de 478,98~ms do gRPC nativo no Cenário 3a, contra 181,08~ms do HTTPS).
 
-\textbf{Volume de dados recebido.} A vantagem mais consistente dos protocolos gRPC foi o tamanho da resposta: no gRPC-Web, entre cerca de 2,2 e 3,5 vezes menor que o JSON do HTTPS (por exemplo, 1.118,55~KB contra 3.924,94~KB no Cenário 3a). No gRPC nativo, esse valor é estimado, e não deve ser tomado como medição.
+\textbf{Volume de dados recebido.} A vantagem mais consistente dos protocolos gRPC foi o tamanho da resposta: no gRPC-Web, cerca de 3,4 a 3,5 vezes menor que o JSON do HTTPS (por exemplo, 1.118,55~KB contra 3.924,94~KB no Cenário 3a). No gRPC nativo, esse valor é estimado, e não deve ser tomado como medição.
 
 Em síntese, nos dados medidos o gRPC teve ganhos pontuais de latência e vazão em alto volume e ganhos consistentes de tamanho de resposta, enquanto o HTTPS foi melhor em baixo volume, em um dos cenários de alto volume e em regularidade entre repetições.
 
@@ -225,7 +226,7 @@ Com apenas 5 repetições por combinação, e desvios padrão elevados nos Cená
 
 Durante o desenvolvimento, observou-se que alguns aspectos da arquitetura e modelagem propostas se comportaram de forma diferente da esperada sob condições reais. Nesse sentido, a tentativa de utilização do protocolo gRPC para propiciar uma transferência de dados mais veloz não trouxe ganho prático para o uso cotidiano da API pública, uma vez que as séries temporais diárias solicitadas não ultrapassaram alguns kilobytes de tamanho; os ganhos medidos do gRPC ocorreram em consultas de alto volume (ver Seção~\ref{sec:ameacas_benchmark}).
 
-A esse respeito, o protocolo HTTPS tradicional demonstrou superioridade por diversos motivos: (1) possibilitou uma implementação muito mais fácil nos ambientes locais dos clientes; (2) a curva de aprendizado para discentes iniciantes que desejavam consumir a API apresentou-se consideravelmente menor; e (3) o tempo gasto de preparação ("\textit{overhead}" de comunicação) para que o cliente começasse a receber os dados do servidor foi ligeiramente menor no HTTPS em comparação ao gRPC-Web (TTFB médio de 181 e 201~ms, respectivamente, no Cenário 1).
+A esse respeito, o protocolo HTTPS tradicional demonstrou superioridade por diversos motivos: (1) possibilitou uma implementação muito mais fácil nos ambientes locais dos clientes; (2) a curva de aprendizado para discentes iniciantes que desejavam consumir a API apresentou-se consideravelmente menor; e (3) o tempo gasto de preparação (\textit{overhead} de comunicação) para que o cliente começasse a receber os dados do servidor foi ligeiramente menor no HTTPS em comparação ao gRPC-Web (TTFB médio de 181 e 201~ms, respectivamente, no Cenário 1).
 
 \subsection{Estabilidade: Estado Atual e Planejamento}
 \label{sec:alta_disponibilidade}
@@ -241,7 +242,7 @@ Como evolução, \textbf{planeja-se} (não implementado) o seguinte:
 \subsection{Adoção pelos Usuários e Impacto Prático}
 \label{sec:adocao}
 
-O qData é utilizado atualmente por dois \textit{clients} (aplicações) e por dois pesquisadores que o consomem diretamente pela API. Os \textit{clients} são: (i) a ferramenta de correlações com \textit{bootstrap}, desenvolvida por Marcos Muniz, e (ii) o \textit{dashboard}; cada um deles atende, por sua vez, seus próprios usuários no laboratório. Os pesquisadores que usam a API diretamente, em \textit{scripts} de análises matemáticas e estatísticas, são Vitor Costa de Sousa e Camila Virna. Em síntese, a avaliação de adoção refere-se a duas aplicações (e aos usuários dessas aplicações) e a dois usuários diretos da API; não foi feito um levantamento do número total de usuários finais dos \textit{clients}.
+O qData é utilizado atualmente por dois \textit{clients} (aplicações) e por dois pesquisadores que o consomem diretamente pela API. Os \textit{clients} são: (i) a ferramenta de correlações com \textit{bootstrap}, desenvolvida por Marcos Muniz, e (ii) o \textit{dashboard}, desenvolvido por Vitor Costa de Sousa; cada um deles atende, por sua vez, seus próprios usuários no laboratório. Os pesquisadores que usam a API diretamente, em \textit{scripts} de análises matemáticas e estatísticas, são Vitor Costa de Sousa e Camila Virna. Em síntese, a avaliação de adoção refere-se a duas aplicações (e aos usuários dessas aplicações) e a dois usuários diretos da API; não foi feito um levantamento do número total de usuários finais dos \textit{clients}.
 
 Cabe ressaltar como esse impacto foi observado: por acompanhamento do uso real da API em produção e pelo \textit{feedback} informal dos usuários, e não por pesquisa de satisfação, questionário ou medição sistemática (como tempo economizado por pesquisador ou número de requisições por usuário). Assim, a afirmação de utilidade prática deve ser entendida como uma evidência qualitativa e de escala pequena, restrita ao contexto do LTI (ver ameaças à validade externa na Seção~\ref{sec:ameacas_benchmark}). Também não se mediu quantitativamente o efeito do qData sobre a organização do laboratório; as iniciativas descritas na subseção seguinte são relatos do autor, e não resultados medidos.
 

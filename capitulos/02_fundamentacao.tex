@@ -2,7 +2,7 @@
 
 Este capítulo tem como objetivo apresentar os conceitos teóricos, padrões arquiteturais e tecnologias que embasam o desenvolvimento da plataforma qData. Ao longo das próximas seções, discutem-se as bases fundamentais necessárias para a compreensão das escolhas metodológicas detalhadas posteriormente, contextualizando-as no cenário de engenharia de software voltada a sistemas estáveis e de baixa latência.
 
-Dada a natureza do problema do LTI, que exige a ingestão contínua de grandes volumes de dados financeiros (barras \textit{Open, High, Low, Close} -- OHLC) e seu consumo em atividades internas do LTI, a infraestrutura projetada baseia-se fortemente em práticas modernas da indústria. Discorre-se sobre como conceitos consolidados, como microsserviços, conteinerização e comunicação híbrida via protocolos eficientes, sustentam os requisitos operacionais sem comprometer a estabilidade do serviço.
+Dada a natureza do problema do LTI, que exige a ingestão contínua de grandes volumes de dados financeiros (barras \textit{Open, High, Low, Close, Volume} -- OHLCV) e seu consumo em atividades internas do LTI, a infraestrutura projetada baseia-se fortemente em práticas modernas da indústria. Discorre-se sobre como conceitos consolidados, como microsserviços, conteinerização e comunicação híbrida via protocolos eficientes, sustentam os requisitos operacionais sem comprometer a estabilidade do serviço.
 
 \section{O Ecossistema LTI FinHub}
 
@@ -21,10 +21,6 @@ Neste trabalho, adota-se como ponto de partida o componente qData, dedicando a e
 
 A arquitetura de microsserviços consiste em uma abordagem na qual uma única aplicação é composta por um conjunto de pequenos serviços, cada um executando seu próprio processo e comunicando-se por meio de mecanismos leves, geralmente \textit{Application Programming Interfaces} (APIs) sobre o protocolo \textit{Hypertext Transfer Protocol} (HTTP). Conforme postulado por \citeonline{newman2015building}, essa arquitetura enfatiza serviços independentemente implantáveis, construídos em torno de capacidades de negócios e com implantação automatizada.
 
-\begin{comment}
-Ao contrário de abordagens monolíticas — onde todos os componentes lógicos (interface, regras de negócio e acesso a dados) são empacotados juntos —, os microsserviços promovem um acoplamento fraco e alta coesão. Essa granularidade permite que equipes operem de forma descentralizada, atualizando um componente sem o risco de impactar a disponibilidade geral do sistema. Na engenharia de software para plataformas financeiras, a resiliência gerada pelo isolamento de falhas é de extrema importância.
-\end{comment}
-
 Ao contrário de abordagens monolíticas, onde todos os componentes lógicos (interface, regras de negócio e acesso a dados) são desenvolvidos dentro de um mesmo repositório, os microsserviços são desenvolvidos em repositórios separados e funcionam de maneira independente. A partir disto, promovem um acoplamento mais fraco, isto é, menos interdependências de efeito negativo. Evidentemente, essa melhoria não é absoluta, pois o desmembramento de um software grande em unidades menores pode impactar contratos, dependências, segurança ou a integração com outros serviços. 
 
 Ressalta-se que a escolha por essa abordagem não é meramente estilística. Frequentemente ocorriam situações no laboratório nas quais um problema em um componente era identificado, e a solução consistia basicamente no encaminhamento daquele problema para o responsável por aquele componente, restabelecendo a disponibilidade dos serviços. Uma prática correlata é a atribuição a um membro de responsabilidade ``\textit{end-to-end}'' por algum(s) serviço(s). Em outras palavras, é possível estruturar a organização do laboratório de modo que determinado colaborador seja integralmente responsável por um serviço específico.
@@ -42,10 +38,6 @@ Nesse contexto, cabe ressaltar que há dois tipos de tickers na biblioteca Pytho
 Por fim, apresenta-se o tipo de ticker (3) \texttt{mt5.COPY\_TICKS\_ALL} que traz absolutamente tudo. Cada vez que o Bid mudou, o Ask mudou, ou um negócio aconteceu, uma nova linha é gerada. Deve-se notar que o volume de dados gerado por essa \textit{flag} é gigantesco, especialmente em ativos líquidos como mini-índice (WIN), um tipo ideal para trabalhos e técnicas estatísticas que dependem muito de volume.
 
 Nesse contexto, no que tange aos \textit{stakeholders} do projeto, tem-se a possibilidade de ofertar à equipe e à coordenação do projeto três tipos diferentes de dados para um mesmo ativo, que devem ser escolhidos conforme a necessidade de cada demanda. Concluindo, o trabalho realizado em cada um desses componentes se torna mais especializado, produzindo componentes de mais qualidade no produto final.
-\begin{comment}
-Parou aqui 06/11/2026
-\end{comment}
-
 \section{Contêineres e Docker}
 
 A conteinerização revolucionou a implantação de software ao oferecer uma virtualização em nível de sistema operacional (processo). O Docker despontou como a principal ferramenta para essa prática, permitindo que desenvolvedores empacotem uma aplicação com todas as suas dependências, bibliotecas e arquivos de configuração necessários em um único artefato portável \cite{merkel2014docker}. Utilizando Docker para conteinerização, o processo de implantação se resume a (1) baixar o serviço no GitHub, (2) colocar as variáveis de ambiente dentro da pasta do serviço e (3) executar o comando \texttt{docker compose up -d --build}. Isto é suficiente para que o serviço entre em operação.
@@ -60,9 +52,6 @@ Por fim, a conteinerização com Docker permite a criação de redes virtuais de
     \includegraphics[width=\textwidth,height=0.32\textheight,keepaspectratio]{assets/uptoken_network_topologia_docker.png}
     \label{fig:uptoken_network_topologia_docker}
 \end{figure}
-\begin{comment} 
-Fonte original do diagrama de redes Docker: https://claude.ai/chat/8d67e1e9-f246-4644-90a3-5d96c57ecb50
-\end{comment}
 
 \subsection{Compatibilidade de Binários em Ambientes Linux (Wine)}
 
@@ -83,10 +72,7 @@ O princípio da Separação de Preocupações, originário dos primórdios da Ci
 
 Ao delegar as preocupações de obtenção de dados de mercado para um sistema dedicado, libera-se a ferramenta consumidora da tarefa de gerenciar autenticações complexas de API ou manter a resiliência de \textit{sockets} contínuos, focando unicamente na análise dos dados em si. Mais do que isso: essa arquitetura permitiu delegar a responsabilidade do ``Departamento de Aquisição de Dados'' (figura de linguagem) a um gerente dedicado especificamente a isso. Nesse sentido, é possível criar uma diretriz de engenharia de software para o qData: tal aplicação apenas recebe, armazena e distribui dados internamente, e quaisquer outros serviços do qData devem necessariamente ser serviços de suporte ou ``\textit{middlewares}'' (por exemplo, autenticação, observabilidade etc.).
 
-Dessa maneira, define-se o qData como infraestrutura de dados (\textit{Market Data}) no domínio do Laboratório de Tecnologias Inovadoras (LTI). Seguindo a lógica da diretriz citada anteriormente e o escopo fechado de dados do tipo \textit{Market Data}, é imediato que a lógica de análise quantitativa, o treinamento de modelos estocásticos e a execução de ordens nas corretoras permanecem estritamente sob responsabilidade dos \textit{clients} (usuários finais do serviço). Essa fronteira rígida dá melhor direcionamento ao produto qData. De um ponto de vista de Administração, pode-se dizer que o gerenciamento do produto sob a ótica das quatro funções da administração (FAYOL, 1916) se torna mais claro no eixo "Direção". Isso contribui para que o direcionamento do produto e sua evolução se deem no sentido de produção de uma ferramenta de market data progressivamente melhor.
-\begin{comment}
-Revisado até aqui. 07/11/2026
-\end{comment}
+Dessa maneira, define-se o qData como infraestrutura de dados (\textit{Market Data}) no domínio do Laboratório de Tecnologias Inovadoras (LTI). Seguindo a lógica da diretriz citada anteriormente e o escopo fechado de dados do tipo \textit{Market Data}, é imediato que a lógica de análise quantitativa, o treinamento de modelos estocásticos e a execução de ordens nas corretoras permanecem estritamente sob responsabilidade dos \textit{clients} (usuários finais do serviço). Essa fronteira rígida dá melhor direcionamento ao produto qData. De um ponto de vista de Administração, pode-se dizer que o gerenciamento do produto sob a ótica das quatro funções da administração (FAYOL, 1916) se torna mais claro no eixo ``Direção''. Isso contribui para que o direcionamento do produto e sua evolução se deem no sentido de produção de uma ferramenta de market data progressivamente melhor.
 \section{Protocolos de Comunicação: REST/HTTP e gRPC}
 
 A intercomunicação eficaz é o coração de qualquer arquitetura de serviços distribuídos. O REST (\textit{Representational State Transfer}), introduzido por \citeonline{fielding2000}, tornou-se o padrão \textit{de facto} na web, caracterizado por sua operação \textit{stateless} sobre HTTP e pela ampla adoção global por sua clareza de uso. Contudo, em virtude de tradicionalmente carregar respostas verbosas em texto \textit{JavaScript Object Notation} (JSON) e depender de conexões repetidas no HTTP/1.1, a comunicação REST costuma esbarrar em gargalos quando exigida baixa latência e alta vazão (milhões de eventos por minuto).
@@ -104,7 +90,7 @@ Adota-se, portanto, uma arquitetura de rede híbrida alinhada com as melhores pr
 
 \section{Bancos de Dados para Séries Temporais: TimescaleDB}
 
-Dados financeiros em formato OHLC (\textit{Open, High, Low, Close}) apresentam o caráter uníssono e linear de séries temporais (\textit{time-series}). Os bancos de dados relacionais tradicionais, embora robustos nas consultas transacionais simples e cruzamentos complexos (\textit{joins}), frequentemente demonstram acentuada degradação em desempenho e crescimento descontrolado no espaço de armazenamento físico à medida que as tabelas acumulam centenas de milhões de pontos sequenciais de observação no tempo.
+Dados financeiros em formato OHLCV (\textit{Open, High, Low, Close, Volume}) apresentam o caráter uníssono e linear de séries temporais (\textit{time-series}). Os bancos de dados relacionais tradicionais, embora robustos nas consultas transacionais simples e cruzamentos complexos (\textit{joins}), frequentemente demonstram acentuada degradação em desempenho e crescimento descontrolado no espaço de armazenamento físico à medida que as tabelas acumulam centenas de milhões de pontos sequenciais de observação no tempo.
 
 A extensão do PostgreSQL denominada ``TimescaleDB'' se projeta essencialmente como uma ferramenta voltada à adequação do Sistema de Gerenciamento de Banco de Dados (SGBD) padrão PostgreSQL aos exigentes critérios de \textit{Time-Series Data}. Seu principal diferencial repousa nas chamadas \textit{hypertables}: na superfície atuam identicamente como tabelas relacionais clássicas, no entanto operam no interior criando e gerenciando o particionamento dinâmico automático em blocos temporais isolados \cite{timescale2017}.
 
