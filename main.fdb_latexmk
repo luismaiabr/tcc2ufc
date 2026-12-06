@@ -1,20 +1,20 @@
 # Fdb version 4
-["bibtex main"] 1796572265.91185 "main.aux" "main.bbl" "main" 1796574026.96409 0
+["bibtex main"] 1796574056.63915 "main.aux" "main.bbl" "main" 1796574198.76621 0
   "./referencias.bib" 1790110753.96064 2315 b9fa029cb63db76dbdb3cd3c1895901d ""
   "C:/Users/Luis Maia/AppData/Local/Programs/MiKTeX/bibtex/bib/abntex2/abntex2-options.bib" 1543103229 5396 4eb260dac60f150ae608d45252853090 ""
   "C:/Users/Luis Maia/AppData/Local/Programs/MiKTeX/bibtex/bst/abntex2/abntex2-alf.bst" 1543103230 60064 0819ac8568f9a482510a46e3a8a6f605 ""
-  "main.aux" 1796574024.06787 59551 21c4c1f042de6f9364c4ad081e80c222 "pdflatex"
+  "main.aux" 1796574195.70922 59551 acc0c7463edf76fb1c3c6f1fe5b8202e "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["makeindex main.idx"] 1796569796.49895 "main.idx" "main.ind" "main" 1796574026.88945 0
-  "main.idx" 1796574016.54052 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+["makeindex main.idx"] 1796569796.49895 "main.idx" "main.ind" "main" 1796574198.76503 0
+  "main.idx" 1796574182.90483 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
   (generated)
   "main.ilg"
   "main.ind"
   (rewritten before read)
-["pdflatex"] 1796574013.53705 "main.tex" "main.pdf" "main" 1796574026.89101 2
+["pdflatex"] 1796574180.10207 "main.tex" "main.pdf" "main" 1796574198.76842 0
   "C:/Users/Luis Maia/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1793980616.35039 82507 a9eef8696c92627b87e9975edea03b2a ""
   "C:/Users/Luis Maia/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1000.pk" 1793808861.32095 20028 0fc066e97e052b837546b71375e76ec2 ""
   "C:/Users/Luis Maia/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1200.pk" 1793980622.74573 24152 821106500d27c8a1436c1f95901adbab ""
@@ -246,23 +246,23 @@
   "assets/figura_5_ecossistema_finhub.png" 1793980075.5304 110431 1c5a3f4c5d3c371a33828f3ae0d83e38 ""
   "assets/figura_6_banco_usuarios_sb.png" 1791295978.50725 62018 5149f4188a18965b58f8f52fd2d936f3 ""
   "assets/uptoken_network_topologia_docker.png" 1794056593.16072 473812 ea54571a73eef46959dfd56d907d4239 ""
-  "capitulos/01_introducao.tex" 1796572284.57723 23551 1d1eefa051c5606450c87b5df6d458dd ""
+  "capitulos/01_introducao.tex" 1796574178.73585 23578 f0f5e63077103a596242ac5057850aa8 ""
   "capitulos/02_fundamentacao.tex" 1796569422.41344 29400 a09f9d2dbabe765087c6317c4f20c7e8 ""
   "capitulos/03_metodologia.tex" 1796573957.4123 31416 159934beb9a93f9807a4738c528f1e99 ""
-  "capitulos/05_resultados.tex" 1796572181.28782 29973 f0f62f0d061e669f73a888bbc79957b7 ""
-  "capitulos/06_conclusao.tex" 1796574008.43475 14334 6b74c32e50b1e22725b9049887ff9a6b ""
+  "capitulos/05_resultados.tex" 1796574178.73685 30283 64a25e6d88399c3f341ad61642fef480 ""
+  "capitulos/06_conclusao.tex" 1796574037.54172 14333 31cad5c9fd2edb7dfdd38510e82bd8bf ""
   "capitulos/anexo_i.tex" 1796573368.33946 4815 69f93fd1d97e015b31539f3ee9fcee45 ""
   "capitulos/apendice_a.tex" 1796573444.67265 3616 996b8e0b884c3487207d3b6b0540067e ""
   "lib/logo-ufc.png" 1793980245.80504 225873 bd8744586e262fc284cb39e1fe099b01 ""
   "lib/preambulo.tex" 1793980245.81975 6194 39ce58b4c601040b7656bb4261362639 ""
   "lib/ufctex.sty" 1793980489.48761 43844 56ca4362b47cdce33f70f8eb227bd529 ""
-  "main.aux" 1796574024.06787 59551 21c4c1f042de6f9364c4ad081e80c222 "pdflatex"
-  "main.bbl" 1796572266.36577 2605 23c4a3bd8779301ecb5912297f27a1e1 "bibtex main"
+  "main.aux" 1796574195.70922 59551 acc0c7463edf76fb1c3c6f1fe5b8202e "pdflatex"
+  "main.bbl" 1796574057.18114 2605 23c4a3bd8779301ecb5912297f27a1e1 "bibtex main"
   "main.ind" 1796569797.26789 0 d41d8cd98f00b204e9800998ecf8427e "makeindex main.idx"
-  "main.lof" 1796574024.13609 3186 45ec83f225bd4e797fed8a68ab0b24c4 "pdflatex"
-  "main.lot" 1796574024.13708 1495 aec622fb46df71b0ff64e2c74fcf9b3c "pdflatex"
+  "main.lof" 1796574195.77712 3186 45ec83f225bd4e797fed8a68ab0b24c4 "pdflatex"
+  "main.lot" 1796574195.77812 1495 aec622fb46df71b0ff64e2c74fcf9b3c "pdflatex"
   "main.tex" 1796572194.49397 4970 d399d79a70a5c7e1f6b46553c82cf836 ""
-  "main.toc" 1796574024.13708 8766 17f75c371d3bbe3891ffce3b4139429b "pdflatex"
+  "main.toc" 1796574195.77812 8766 17f75c371d3bbe3891ffce3b4139429b "pdflatex"
   "pos_textuais/glossario.tex" 1793980489.53616 96 832a11b4aa4d28af2a9d7c2271db3d58 ""
   "pre_textuais/abstract.tex" 1796572117.53746 1924 e2c07c7c105122de8fe343f6b76a95a9 ""
   "pre_textuais/agradecimentos.tex" 1796318846.97962 1744 fbb329ebf70558ba5a4b58dc6d289b70 ""

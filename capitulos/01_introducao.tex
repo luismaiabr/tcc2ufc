@@ -16,7 +16,7 @@ Diante disso, delineou-se um "ponto de partida" que consistia, inicialmente, em 
 \end{figure}
 
 
-Para concretizar essa visão, concebeu-se o \textbf{qData}, sistema de recepção, armazenamento e distribuição de dados, baseado em \textit{containers} Docker. O software de obtenção de dados, denominado \textbf{\textit{feeder}} (ou \textit{mt5bridge}), implementado de forma independente pelo discente Evamberto Oliveira, executa o \textit{MetaTrader 5} integrado a provedores externos, como as corretoras Rico, XP e Inter. O \textit{feeder} envia os dados dos ativos para um canal de recebimento de dados do qData, que então os persiste no banco de dados. Toda a ingestão ocorre via Representational State Transfer (REST)/HTTPS, justificável pelo fluxo relativamente baixo de entrada de dados, o que evidencia a coordenação necessária entre o \textit{feeder} e o qData.
+Para concretizar essa visão, concebeu-se o \textbf{qData}, sistema de recepção, armazenamento e distribuição de dados, baseado em \textit{containers} Docker. O software de obtenção de dados, denominado \textbf{\textit{feeder}} (ou \textit{mt5bridge}), implementado de forma independente pelo discente José Evamberto Lima Oliveira, executa o \textit{MetaTrader 5} integrado a provedores externos, como as corretoras Rico, XP e Inter. O \textit{feeder} envia os dados dos ativos para um canal de recebimento de dados do qData, que então os persiste no banco de dados. Toda a ingestão ocorre via Representational State Transfer (REST)/HTTPS, justificável pelo fluxo relativamente baixo de entrada de dados, o que evidencia a coordenação necessária entre o \textit{feeder} e o qData.
 
 \begin{figure}[!htb]
     \centering
@@ -140,7 +140,7 @@ Para que o leitor identifique o que é contribuição deste trabalho e o que foi
     \textbf{Componente} & \textbf{Conceituação} & \textbf{Desenvolvimento} & \textbf{Relação com o qData} \\
     \midrule
     qData (núcleo de armazenamento e distribuição) & O autor & O autor (Luis Maia) & Objeto deste trabalho. \\
-    \textit{Feeder} (\textit{mt5bridge}) & O autor & Evamberto [sobrenome a completar] & O qData depende dele para a ingestão dos dados de mercado, enviados via REST/HTTPS. \\
+    \textit{Feeder} (\textit{mt5bridge}) & O autor & José Evamberto Lima Oliveira & O qData depende dele para a ingestão dos dados de mercado, enviados via REST/HTTPS. \\
     \textit{Dashboard} & [a confirmar] & Victor [sobrenome a completar] & Consome os dados distribuídos pelo qData; não faz parte da solução avaliada. \\
     Ferramenta de correlações (\textit{bootstrap}) & O autor & Marcos Muniz & Consome a API do qData; não faz parte da solução avaliada. \\
     Tecnologias preexistentes (MetaTrader 5, PostgreSQL/TimescaleDB, Supabase, \textit{proxy} Traefik, gRPC) & Terceiros & Terceiros & Adotadas pelo qData como dependências externas; não foram desenvolvidas neste trabalho. \\
@@ -148,7 +148,7 @@ Para que o leitor identifique o que é contribuição deste trabalho e o que foi
   \end{tabular}
 \end{table}
 
-Em síntese, a contribuição específica deste trabalho é o qData: o projeto e a implementação da ingestão, da persistência, do controle de acesso e das interfaces de distribuição (HTTPS, gRPC-Web e gRPC), bem como a avaliação de desempenho comparativa apresentada no Capítulo~5. O \textit{feeder} foi concebido pelo autor, mas desenvolvido por Evamberto, e a ferramenta de correlações foi concebida pelo autor e desenvolvida por Marcos Muniz. O qData é, ao mesmo tempo, dependente do \textit{feeder} para obter dados e provedor de dados para o \textit{dashboard} e para a ferramenta de correlações.
+Em síntese, a contribuição específica deste trabalho é o qData: o projeto e a implementação da ingestão, da persistência, do controle de acesso e das interfaces de distribuição (HTTPS, gRPC-Web e gRPC), bem como a avaliação de desempenho comparativa apresentada no Capítulo~5. O \textit{feeder} foi concebido pelo autor, mas desenvolvido por José Evamberto Lima Oliveira, e a ferramenta de correlações foi concebida pelo autor e desenvolvida por Marcos Muniz. O qData é, ao mesmo tempo, dependente do \textit{feeder} para obter dados e provedor de dados para o \textit{dashboard} e para a ferramenta de correlações.
 
 \newpage
 \section{Organização do Trabalho}
